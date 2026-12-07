@@ -23,10 +23,10 @@ Manage and browse your saved video-lens reports.
 Find both `video-lens/scripts` and `video-lens-gallery/scripts` with the standard 8-agent discovery loop:
 
 ```bash
-_sd=$(for d in ~/.agents ~/.claude ~/.copilot ~/.gemini ~/.cursor ~/.windsurf ~/.opencode ~/.codex; do
+_sd=$(for d in "$(git rev-parse --show-toplevel 2>/dev/null)/.claude" ~/.agents ~/.claude ~/.copilot ~/.gemini ~/.cursor ~/.windsurf ~/.opencode ~/.codex; do
   [ -d "$d/skills/video-lens/scripts" ] && echo "$d/skills/video-lens/scripts" && break
 done)
-_gd=$(for d in ~/.agents ~/.claude ~/.copilot ~/.gemini ~/.cursor ~/.windsurf ~/.opencode ~/.codex; do
+_gd=$(for d in "$(git rev-parse --show-toplevel 2>/dev/null)/.claude" ~/.agents ~/.claude ~/.copilot ~/.gemini ~/.cursor ~/.windsurf ~/.opencode ~/.codex; do
   [ -d "$d/skills/video-lens-gallery/scripts" ] && echo "$d/skills/video-lens-gallery/scripts" && break
 done)
 [ -z "$_sd" ] && echo "video-lens skill not found — install it first: npx skills add kar2phi/video-lens" && exit 1

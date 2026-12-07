@@ -19,3 +19,11 @@ Skill di terze parti copiate in `.claude/skills/` (agenti claude-seo in `.claude
 | [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills) | `c736aa8` | pricing-strategy |
 
 Nota: in claude-seo i riferimenti `${CLAUDE_PLUGIN_ROOT}` sono stati riscritti in percorsi relativi alla root del progetto (`.claude/skills/...`).
+
+## Dipendenze (installate nell'ambiente cloud, non nel repo)
+
+- `agent-browser`: `npm i -g agent-browser`; usa il Chromium preinstallato con `AGENT_BROWSER_EXECUTABLE_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome`.
+- `seo`: runtime isolato con `.claude/skills/seo/scripts/claude-seo setup` (ignorato da git). Playwright fissato a 1.63.0 e `ms-playwright/` collegato al Chromium in `/opt/pw-browsers`.
+- `manim-video`: `manim` (installato con `uv pip install --system`), LaTeX (texlive), Cairo/Pango, ffmpeg.
+- `video-use`: `requests librosa matplotlib pillow numpy yt-dlp` + chiave ElevenLabs.
+- `video-lens`: `python3 .claude/skills/video-lens/scripts/setup.py transcript-api yt-dlp` (venv in `~/.local/share/video-lens/venv`). Le SKILL.md cercano gli script anche in `<repo>/.claude/skills`.

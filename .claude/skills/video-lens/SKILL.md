@@ -38,7 +38,7 @@ Each Bash call runs in a **fresh shell**: values read from one step's output do 
 If your harness told you this skill's base directory, run `python3 "<base directory>/scripts/preflight.py" -- "$USER_INPUT"`. Otherwise discover the scripts:
 
 ```bash
-_sd=$(for d in ~/.agents ~/.claude ~/.copilot ~/.gemini ~/.cursor ~/.windsurf ~/.opencode ~/.codex; do [ -d "$d/skills/video-lens/scripts" ] && echo "$d/skills/video-lens/scripts" && break; done); [ -z "$_sd" ] && echo "Scripts not found — install from github.com/kar2phi/video-lens (see Bundled scripts below)" && exit 1; python3 "$_sd/preflight.py" -- "$USER_INPUT"
+_sd=$(for d in "$(git rev-parse --show-toplevel 2>/dev/null)/.claude" ~/.agents ~/.claude ~/.copilot ~/.gemini ~/.cursor ~/.windsurf ~/.opencode ~/.codex; do [ -d "$d/skills/video-lens/scripts" ] && echo "$d/skills/video-lens/scripts" && break; done); [ -z "$_sd" ] && echo "Scripts not found — install from github.com/kar2phi/video-lens (see Bundled scripts below)" && exit 1; python3 "$_sd/preflight.py" -- "$USER_INPUT"
 ```
 
 Substitute `$USER_INPUT` with the user's URL or ID as a single argument, followed by anything else they asked for in their own words — a transcript language, a focus, or both: `"https://youtu.be/<id> in Spanish"`, `"<id> focus on the pricing part"`. Preflight reads the language out of it.
@@ -223,7 +223,7 @@ bash "SCRIPTS_DIR/serve_report.sh" "OUTPUT_PATH" "LIBRARY_DIR"
 ### 6. Rebuild the index
 
 ```bash
-_gd=$(for d in ~/.agents ~/.claude ~/.copilot ~/.gemini ~/.cursor ~/.windsurf ~/.opencode ~/.codex; do [ -d "$d/skills/video-lens-gallery/scripts" ] && echo "$d/skills/video-lens-gallery/scripts" && break; done); [ -z "$_gd" ] && echo "WARNING: build_index.py not found — index not rebuilt" && exit 0; python3 "$_gd/build_index.py" --dir "LIBRARY_DIR" || echo "WARNING: index rebuild failed"
+_gd=$(for d in "$(git rev-parse --show-toplevel 2>/dev/null)/.claude" ~/.agents ~/.claude ~/.copilot ~/.gemini ~/.cursor ~/.windsurf ~/.opencode ~/.codex; do [ -d "$d/skills/video-lens-gallery/scripts" ] && echo "$d/skills/video-lens-gallery/scripts" && break; done); [ -z "$_gd" ] && echo "WARNING: build_index.py not found — index not rebuilt" && exit 0; python3 "$_gd/build_index.py" --dir "LIBRARY_DIR" || echo "WARNING: index rebuild failed"
 ```
 
 Index failure is non-fatal — continue to the final message.

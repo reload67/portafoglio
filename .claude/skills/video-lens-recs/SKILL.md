@@ -35,7 +35,7 @@ Each Bash call runs in a **fresh shell**: substitute `SCRIPTS_DIR` and `RUN_DIR`
 If your harness told you this skill's base directory, run `python3 "<base directory>/scripts/recs.py" recommend -- "$USER_REQUEST"`. Otherwise:
 
 ```bash
-_sd=$(for d in ~/.agents ~/.claude ~/.copilot ~/.gemini ~/.cursor ~/.windsurf ~/.opencode ~/.codex; do [ -d "$d/skills/video-lens-recs/scripts" ] && echo "$d/skills/video-lens-recs/scripts" && break; done); [ -z "$_sd" ] && echo "Scripts not found — install from github.com/kar2phi/video-lens" && exit 1; python3 "$_sd/recs.py" recommend -- "$USER_REQUEST"
+_sd=$(for d in "$(git rev-parse --show-toplevel 2>/dev/null)/.claude" ~/.agents ~/.claude ~/.copilot ~/.gemini ~/.cursor ~/.windsurf ~/.opencode ~/.codex; do [ -d "$d/skills/video-lens-recs/scripts" ] && echo "$d/skills/video-lens-recs/scripts" && break; done); [ -z "$_sd" ] && echo "Scripts not found — install from github.com/kar2phi/video-lens" && exit 1; python3 "$_sd/recs.py" recommend -- "$USER_REQUEST"
 ```
 
 Substitute `$USER_REQUEST` with the user's request in their own words, e.g. `"what's new in AI this week"`. The script reads the topic and the time window from it and takes 10–40 s.
