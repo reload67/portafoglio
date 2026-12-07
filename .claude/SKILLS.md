@@ -10,13 +10,15 @@ Skill di terze parti copiate in `.claude/skills/` (agenti claude-seo in `.claude
 | [ckorhonen/claude-skills](https://github.com/ckorhonen/claude-skills) | `68d57b8` | skill-finder |
 | [nutlope/hallmark](https://github.com/nutlope/hallmark) | `04977e1` | hallmark |
 | [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) | `5a37a63` | web-design-guidelines |
-| [anthropics/skills](https://github.com/anthropics/skills) | `c82f95b` | canvas-design |
+| [anthropics/skills](https://github.com/anthropics/skills) | `c82f95b` | canvas-design, skill-creator |
 | [AgricIDaniel/claude-seo](https://github.com/AgricIDaniel/claude-seo) | `b209a09` | seo + 29 sotto-skill seo-*, 20 agenti (estensioni escluse) |
 | [attainmentlabs/ai-seo-skill](https://github.com/attainmentlabs/ai-seo-skill) | `1852108` | ai-seo-skill |
 | [kar2phi/video-lens](https://github.com/kar2phi/video-lens) | `d89286f` | video-lens, video-lens-gallery, video-lens-recs |
 | [browser-use/video-use](https://github.com/browser-use/video-use) | `43cfc56` | video-use, manim-video |
-| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | `b985a4d` | content-strategy |
+| [coreyhaines31/marketingskills](https://github.com/coreyhaines31/marketingskills) | `b985a4d` | tutte le 53 skill (`seo-audit` rinominata `marketing-seo-audit` per non sovrascrivere quella di claude-seo) |
 | [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills) | `c736aa8` | pricing-strategy |
+| [blader/humanizer](https://github.com/blader/humanizer) | `a32f244` | humanizer |
+| [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | `7b4eb89` | last30days |
 
 Nota: in claude-seo i riferimenti `${CLAUDE_PLUGIN_ROOT}` sono stati riscritti in percorsi relativi alla root del progetto (`.claude/skills/...`).
 
