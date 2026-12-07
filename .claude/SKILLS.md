@@ -19,6 +19,7 @@ Skill di terze parti copiate in `.claude/skills/` (agenti claude-seo in `.claude
 | [mohitagw15856/pm-claude-skills](https://github.com/mohitagw15856/pm-claude-skills) | `c736aa8` | pricing-strategy |
 | [blader/humanizer](https://github.com/blader/humanizer) | `a32f244` | humanizer |
 | [mvanhorn/last30days-skill](https://github.com/mvanhorn/last30days-skill) | `7b4eb89` | last30days |
+| [NVIDIA/SkillSpector](https://github.com/NVIDIA/SkillSpector) | `9af0123` | skill-inspector (+ CLI `skillspector`, installata con `uv tool install`) |
 
 Nota: in claude-seo i riferimenti `${CLAUDE_PLUGIN_ROOT}` sono stati riscritti in percorsi relativi alla root del progetto (`.claude/skills/...`).
 
