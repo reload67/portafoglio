@@ -30,3 +30,15 @@ Nota: in claude-seo i riferimenti `${CLAUDE_PLUGIN_ROOT}` sono stati riscritti i
 - `manim-video`: `manim` (installato con `uv pip install --system`), LaTeX (texlive), Cairo/Pango, ffmpeg.
 - `video-use`: `requests librosa matplotlib pillow numpy yt-dlp` + chiave ElevenLabs.
 - `video-lens`: `python3 .claude/skills/video-lens/scripts/setup.py transcript-api yt-dlp` (venv in `~/.local/share/video-lens/venv`). Le SKILL.md cercano gli script anche in `<repo>/.claude/skills`.
+
+## Scansione di sicurezza (SkillSpector 2.13.9, `--no-llm`, 2026-12-07)
+
+104 skill scansionate (esclusa la cartella `seo`, che contiene il runtime locale): 75 SAFE, 9 CAUTION, 20 DO_NOT_INSTALL. Le segnalazioni gravi sono state verificate a mano e **nessuna indica comportamento malevolo**:
+
+- Parole d'esempio o di testo comune lette come attacchi: "Arsenic" in un annuncio d'esempio, "never judge", "display rules", "without warning", "swap rules".
+- Gli IP di metadata cloud (`169.254.169.254`, `100.100.100.200`) in hallmark e last30days sono **liste di blocco** anti-SSRF.
+- La lettura dei cookie del browser in last30days (YARA `info_stealer`) è una funzione per le fonti X/Reddit, attiva solo con consenso esplicito (`AGENTCOOKIE=on` / `BROWSER_CONSENT`).
+- I flussi "variabile d'ambiente → rete" mandano ogni chiave API solo al proprio fornitore (ElevenLabs, Gemini, YouTube Data API, video-lens.org per la condivisione su richiesta).
+- I `.pyc`/`__pycache__` segnalati in video-lens erano generati localmente durante i test (rimossi, ignorati da git).
+
+Per riscansionare: `skillspector scan .claude/skills/<nome> --no-llm`.
