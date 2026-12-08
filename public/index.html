@@ -256,27 +256,27 @@
   // ---------- Lingue e testi (modifica qui le frasi della bio) ----------
   const LINGUE = {
     it: { nome: 'Italiano', entra: 'clicca per entrare', foto: 'Foto profilo di reload: statua di un angelo in controluce', social: 'Social', lingua: 'Lingua',
-          frasi: ['Designer e sviluppatore', 'Italia'] },
+          frasi: ['Designer e sviluppatore'] },
     en: { nome: 'English', entra: 'click to enter', foto: 'Profile photo of reload: silhouette of an angel statue against the sky', social: 'Social links', lingua: 'Language',
-          frasi: ['Designer and developer', 'Italy'] },
+          frasi: ['Designer and developer'] },
     es: { nome: 'Español', entra: 'haz clic para entrar', foto: 'Foto de perfil de reload: silueta de una estatua de ángel a contraluz', social: 'Redes sociales', lingua: 'Idioma',
-          frasi: ['Diseñador y desarrollador', 'Italia'] },
+          frasi: ['Diseñador y desarrollador'] },
     fr: { nome: 'Français', entra: 'cliquez pour entrer', foto: 'Photo de profil de reload : statue d’ange en contre-jour', social: 'Réseaux sociaux', lingua: 'Langue',
-          frasi: ['Designer et développeur', 'Italie'] },
+          frasi: ['Designer et développeur'] },
     de: { nome: 'Deutsch', entra: 'zum Eintreten klicken', foto: 'Profilbild von reload: Engelsstatue im Gegenlicht', social: 'Soziale Netzwerke', lingua: 'Sprache',
-          frasi: ['Designer und Entwickler', 'Italien'] },
+          frasi: ['Designer und Entwickler'] },
     pt: { nome: 'Português', entra: 'clique para entrar', foto: 'Foto de perfil de reload: estátua de anjo em contraluz', social: 'Redes sociais', lingua: 'Idioma',
-          frasi: ['Designer e desenvolvedor', 'Itália'] },
+          frasi: ['Designer e desenvolvedor'] },
     ja: { nome: '日本語', entra: 'クリックして入る', foto: 'reloadのプロフィール写真：逆光の天使像', social: 'ソーシャルリンク', lingua: '言語',
-          frasi: ['デザイナー兼開発者', 'イタリア'] },
+          frasi: ['デザイナー兼開発者'] },
     zh: { nome: '中文', entra: '点击进入', foto: 'reload 的头像：逆光下的天使雕像', social: '社交链接', lingua: '语言',
-          frasi: ['设计师兼开发者', '意大利'] },
+          frasi: ['设计师兼开发者'] },
     ko: { nome: '한국어', entra: '클릭하여 입장', foto: 'reload 프로필 사진: 역광 속 천사 조각상', social: '소셜 링크', lingua: '언어',
-          frasi: ['디자이너 겸 개발자', '이탈리아'] },
+          frasi: ['디자이너 겸 개발자'] },
     fa: { nome: 'فارسی', dir: 'rtl', entra: 'برای ورود کلیک کنید', foto: 'تصویر پروفایل reload: مجسمهٔ فرشته در برابر آسمان', social: 'شبکه‌های اجتماعی', lingua: 'زبان',
-          frasi: ['طراح و توسعه‌دهنده', 'ایتالیا'] },
+          frasi: ['طراح و توسعه‌دهنده'] },
     ar: { nome: 'العربية', dir: 'rtl', entra: 'انقر للدخول', foto: 'صورة reload الشخصية: تمثال ملاك في ضوء خلفي', social: 'روابط التواصل الاجتماعي', lingua: 'اللغة',
-          frasi: ['مصمم ومطور', 'إيطاليا'] }
+          frasi: ['مصمم ومطور'] }
   };
   const PREDEFINITA = 'it';
   let lingua = PREDEFINITA;
@@ -302,7 +302,10 @@
       j += cancella ? -1 : 1;
       nodo.textContent = f.slice(0, j);
       let attesa = cancella ? 32 : 70;
-      if (!cancella && j === f.length) { cancella = true; attesa = 1700; }
+      if (!cancella && j === f.length) {
+        if (frasi.length === 1) return;
+        cancella = true; attesa = 1700;
+      }
       else if (cancella && j === 0) { cancella = false; i = (i + 1) % frasi.length; attesa = 350; }
       setTimeout(passo, attesa);
     };
