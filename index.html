@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>portafoglio</title>
+<meta name="claude:search" content="Sito personale in italiano chiamato portafoglio: una home con il nome in grande, una pila di carte cliccabili che raccolgono i progetti come in un portafoglio, una sezione su chi sono e i contatti. Stile tipografico, blu cobalto su grigio freddo. Simile a un portfolio o a un biglietto da visita online.">
+<meta name="description" content="portafoglio, il sito personale: progetti, chi sono e contatti.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --carta: #ECEFF4;
+    --inchiostro: #131B36;
+    --cobalto: #2740F0;
+    --tessera: #FFFFFF;
+    --sole: #FFD84A;
+    --cielo: #C9D4FF;
+    --tenue: #55607F;
+
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --testo: "Literata", Georgia, "Times New Roman", serif;
+
+    --raggio: 22px;
+    --margine: clamp(1.25rem, 5vw, 4rem);
+    --colonna: 68rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    margin: 0;
+    background: var(--carta);
+    color: var(--inchiostro);
+    font-family: var(--testo);
+    font-size: 1.125rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  :focus-visible {
+    outline: 3px solid var(--cobalto);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .contenitore {
+    width: min(100% - 2 * var(--margine), var(--colonna));
+    margin-inline: auto;
+  }
+
+  /* ---------- Testata ---------- */
+  .testata {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.5rem;
+    padding-block: 1.5rem;
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: 1rem;
+  }
+  .testata a { text-decoration: none; }
+  .testata nav { display: flex; gap: clamp(1rem, 3vw, 2rem); }
+  .testata nav a { padding-block: 0.25rem; border-bottom: 2px solid transparent; }
+  .testata nav a:hover { border-bottom-color: var(--cobalto); }
+
+  /* ---------- Apertura ---------- */
+  .apertura { padding-top: clamp(2rem, 8vh, 5rem); container-type: inline-size; }
+
+  .marchio {
+    margin: 0;
+    font-family: var(--display);
+    font-weight: 800;
+    font-variation-settings: "wdth" 80, "opsz" 96;
+    font-size: 26.5cqi;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+    color: var(--cobalto);
+    margin-left: -0.04em;
+  }
+
+  .presentazione {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2rem clamp(2rem, 6vw, 5rem);
+    margin-top: clamp(2rem, 5vw, 3.5rem);
+    padding-bottom: clamp(3rem, 8vw, 6rem);
+  }
+  .presentazione p { margin: 0; max-width: 34rem; }
+  .presentazione .frase {
+    font-family: var(--display);
+    font-weight: 600;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+  }
+  .presentazione .nota { color: var(--tenue); }
+
+  /* ---------- Pila di carte ---------- */
+  .sezione-progetti { padding-bottom: clamp(4rem, 9vw, 7rem); }
+
+  .titolo-sezione {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin: 0 0 1.25rem;
+  }
+
+  .pila { list-style: none; margin: 0; padding: 0; }
+
+  .carta {
+    --sovrapposizione: 1.5rem;
+    position: relative;
+    background: var(--colore);
+    color: var(--testo-carta, var(--inchiostro));
+    border-radius: var(--raggio) var(--raggio) 0 0;
+    box-shadow: 0 -10px 24px -14px rgba(19, 27, 54, 0.45);
+    padding-bottom: var(--sovrapposizione);
+  }
+  .carta + .carta { margin-top: calc(var(--sovrapposizione) * -1); }
+  .carta:nth-child(1) { z-index: 1; }
+  .carta:nth-child(2) { z-index: 2; }
+  .carta:nth-child(3) { z-index: 3; }
+  .carta:nth-child(4) { z-index: 4; }
+  .carta:nth-child(5) { z-index: 5; }
+  .carta:last-child { border-radius: var(--raggio); padding-bottom: 0; }
+
+  .carta[data-tinta="cobalto"] { --colore: var(--cobalto); --testo-carta: #fff; --tratto: rgba(255,255,255,.35); }
+  .carta[data-tinta="inchiostro"] { --colore: var(--inchiostro); --testo-carta: #fff; --tratto: rgba(255,255,255,.3); }
+  .carta[data-tinta="tessera"] { --colore: var(--tessera); --tratto: rgba(19,27,54,.25); }
+  .carta[data-tinta="sole"] { --colore: var(--sole); --tratto: rgba(19,27,54,.3); }
+  .carta[data-tinta="cielo"] { --colore: var(--cielo); --tratto: rgba(19,27,54,.3); }
+
+  .carta-testa {
+    all: unset;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 0.25rem 1.5rem;
+    width: 100%;
+    padding: 1.35rem clamp(1.25rem, 3vw, 2rem) 0.9rem;
+    cursor: pointer;
+    font-family: var(--display);
+  }
+  .carta-testa:focus-visible {
+    outline: 3px solid var(--sole);
+    outline-offset: -6px;
+    border-radius: var(--raggio);
+  }
+  .carta[data-tinta="sole"] .carta-testa:focus-visible,
+  .carta[data-tinta="cielo"] .carta-testa:focus-visible,
+  .carta[data-tinta="tessera"] .carta-testa:focus-visible { outline-color: var(--cobalto); }
+
+  .carta-nome {
+    font-weight: 700;
+    font-size: clamp(1.4rem, 3.4vw, 2.3rem);
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+  }
+  .carta-meta {
+    font-weight: 500;
+    font-size: 0.95rem;
+    text-align: right;
+    opacity: 0.85;
+  }
+  .carta-testa:hover .carta-nome { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+
+  .carta-corpo {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.35s ease;
+  }
+  .carta.aperta .carta-corpo { grid-template-rows: 1fr; }
+  .carta-corpo > div { overflow: hidden; min-height: 0; }
+
+  .carta-dettaglio {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 1.5rem clamp(1.5rem, 5vw, 4rem);
+    padding: 0.75rem clamp(1.25rem, 3vw, 2rem) 2rem;
+    border-top: 1px solid var(--tratto);
+    margin-inline: clamp(1.25rem, 3vw, 2rem);
+    padding-inline: 0;
+  }
+  .carta-dettaglio p { margin: 0; max-width: 38rem; }
+  .carta-dettaglio dl { margin: 0; display: grid; gap: 0.6rem; font-size: 1rem; }
+  .carta-dettaglio dt { font-family: var(--display); font-weight: 700; }
+  .carta-dettaglio dd { margin: 0; }
+  .carta-dettaglio .vai {
+    grid-column: 1 / -1;
+    justify-self: start;
+    font-family: var(--display);
+    font-weight: 700;
+    padding: 0.6rem 1.1rem;
+    border-radius: 999px;
+    background: var(--testo-carta, var(--inchiostro));
+    color: var(--colore);
+    text-decoration: none;
+  }
+  .carta-dettaglio .vai:hover { filter: brightness(1.15); }
+
+  /* Un solo momento animato: le carte entrano nel portafoglio una dopo l'altra */
+  .pila.pronta .carta { animation: entra 0.7s cubic-bezier(.2,.8,.2,1) both; }
+  .pila.pronta .carta:nth-child(1) { animation-delay: 0.00s; }
+  .pila.pronta .carta:nth-child(2) { animation-delay: 0.12s; }
+  .pila.pronta .carta:nth-child(3) { animation-delay: 0.24s; }
+  .pila.pronta .carta:nth-child(4) { animation-delay: 0.36s; }
+  @keyframes entra {
+    from { transform: translateY(70px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+  .pila.nascosta .carta { opacity: 0; }
+
+  /* ---------- Chi sono ---------- */
+  .sezione-chi {
+    background: var(--inchiostro);
+    color: #fff;
+    padding-block: clamp(3.5rem, 8vw, 6.5rem);
+  }
+  .chi-griglia {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 2.5rem clamp(2rem, 6vw, 5rem);
+  }
+  .sezione-chi .titolo-sezione { color: var(--sole); }
+  .sezione-chi p { margin: 0 0 1.1rem; max-width: 36rem; }
+  .competenze { list-style: none; margin: 0; padding: 0; font-family: var(--display); }
+  .competenze li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid rgba(255,255,255,.25);
+    font-weight: 600;
+    font-size: 1.2rem;
+  }
+  .competenze li:first-child { border-top: 1px solid rgba(255,255,255,.25); }
+  .competenze span { display: block; font-weight: 400; font-size: 0.95rem; opacity: 0.7; }
+
+  /* ---------- Contatti ---------- */
+  .sezione-contatti { padding-block: clamp(4rem, 9vw, 7rem) clamp(2rem, 5vw, 3rem); }
+  .contatto-grande {
+    display: inline-block;
+    font-family: var(--display);
+    font-weight: 800;
+    font-variation-settings: "wdth" 80, "opsz" 96;
+    font-size: clamp(1.8rem, 7.5vw, 5.5rem);
+    letter-spacing: -0.035em;
+    line-height: 1;
+    color: var(--cobalto);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .contatto-grande:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 10px; }
+  .altri-contatti {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 2rem;
+    list-style: none; padding: 0; margin: 2rem 0 0;
+    font-family: var(--display); font-weight: 500;
+  }
+  .piede {
+    padding-block: 2.5rem 3rem;
+    color: var(--tenue);
+    font-size: 0.95rem;
+  }
+
+  /* ---------- Schermi piccoli ---------- */
+  @media (max-width: 760px) {
+    .presentazione, .chi-griglia, .carta-dettaglio { grid-template-columns: minmax(0, 1fr); }
+    .carta-testa { grid-template-columns: minmax(0, 1fr); }
+    .carta-meta { text-align: left; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .pila.pronta .carta { animation: none; }
+    .pila.nascosta .carta { opacity: 1; }
+    .carta-corpo { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="contenitore">
+  <header class="testata">
+    <a href="#inizio" aria-label="portafoglio, torna all'inizio">portafoglio</a>
+    <nav aria-label="Sezioni">
+      <a href="#progetti">Progetti</a>
+      <a href="#chi-sono">Chi sono</a>
+      <a href="#contatti">Contatti</a>
+    </nav>
+  </header>
+</div>
+
+<main id="inizio">
+  <section class="apertura contenitore" aria-labelledby="titolo-home">
+    <h1 class="marchio" id="titolo-home">portafoglio</h1>
+    <div class="presentazione">
+      <p class="frase">Ciao, sono Il Tuo Nome. Qui tengo i lavori di cui vado fiero, uno per carta.</p>
+      <p class="nota">Questa è una base: testi, colori e progetti sono segnaposto da sostituire con i tuoi.</p>
+    </div>
+  </section>
+
+  <section class="sezione-progetti contenitore" id="progetti" aria-labelledby="titolo-progetti">
+    <h2 class="titolo-sezione" id="titolo-progetti">Progetti</h2>
+    <ol class="pila nascosta" id="pila">
+      <li class="carta aperta" data-tinta="cobalto">
+        <button class="carta-testa" aria-expanded="true" aria-controls="p1">
+          <span class="carta-nome">Titolo del primo progetto</span>
+          <span class="carta-meta">Sito web, 2026</span>
+        </button>
+        <div class="carta-corpo" id="p1" role="region" aria-label="Titolo del primo progetto">
+          <div>
+            <div class="carta-dettaglio">
+              <p>Racconta in due o tre frasi cosa hai costruito, per chi e perché. Cosa era il problema? Come l'hai risolto? Che risultato ha avuto?</p>
+              <dl>
+                <div><dt>Ruolo</dt><dd>Design e sviluppo</dd></div>
+                <div><dt>Strumenti</dt><dd>HTML, CSS, JavaScript</dd></div>
+              </dl>
+              <a class="vai" href="#">Vedi il progetto</a>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="carta" data-tinta="sole">
+        <button class="carta-testa" aria-expanded="false" aria-controls="p2">
+          <span class="carta-nome">Titolo del secondo progetto</span>
+          <span class="carta-meta">App, 2025</span>
+        </button>
+        <div class="carta-corpo" id="p2" role="region" aria-label="Titolo del secondo progetto">
+          <div>
+            <div class="carta-dettaglio">
+              <p>Un altro lavoro: descrivilo come lo spiegheresti a un amico che non fa il tuo mestiere.</p>
+              <dl>
+                <div><dt>Ruolo</dt><dd>Da definire</dd></div>
+                <div><dt>Strumenti</dt><dd>Da definire</dd></div>
+              </dl>
+              <a class="vai" href="#">Vedi il progetto</a>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="carta" data-tinta="tessera">
+        <button class="carta-testa" aria-expanded="false" aria-controls="p3">
+          <span class="carta-nome">Titolo del terzo progetto</span>
+          <span class="carta-meta">Grafica, 2025</span>
+        </button>
+        <div class="carta-corpo" id="p3" role="region" aria-label="Titolo del terzo progetto">
+          <div>
+            <div class="carta-dettaglio">
+              <p>Qui puoi mettere un esperimento, un lavoro per un cliente o un progetto personale.</p>
+              <dl>
+                <div><dt>Ruolo</dt><dd>Da definire</dd></div>
+                <div><dt>Strumenti</dt><dd>Da definire</dd></div>
+              </dl>
+              <a class="vai" href="#">Vedi il progetto</a>
+            </div>
+          </div>
+        </div>
+      </li>
+      <li class="carta" data-tinta="inchiostro">
+        <button class="carta-testa" aria-expanded="false" aria-controls="p4">
+          <span class="carta-nome">Titolo del quarto progetto</span>
+          <span class="carta-meta">Fotografia, 2024</span>
+        </button>
+        <div class="carta-corpo" id="p4" role="region" aria-label="Titolo del quarto progetto">
+          <div>
+            <div class="carta-dettaglio">
+              <p>Aggiungi o togli carte quando vuoi: ogni progetto è un blocco identico da duplicare.</p>
+              <dl>
+                <div><dt>Ruolo</dt><dd>Da definire</dd></div>
+                <div><dt>Strumenti</dt><dd>Da definire</dd></div>
+              </dl>
+              <a class="vai" href="#">Vedi il progetto</a>
+            </div>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="sezione-chi" id="chi-sono" aria-labelledby="titolo-chi">
+    <div class="contenitore chi-griglia">
+      <div>
+        <h2 class="titolo-sezione" id="titolo-chi">Chi sono</h2>
+        <p>Scrivi qui chi sei: cosa fai, da dove vieni, cosa ti interessa. Poche righe dirette funzionano meglio di un curriculum.</p>
+        <p>Un secondo paragrafo per dire cosa cerchi adesso: collaborazioni, un lavoro, o solo scambiare idee.</p>
+      </div>
+      <ul class="competenze" aria-label="Competenze">
+        <li>Prima competenza<span>Una riga per spiegarla</span></li>
+        <li>Seconda competenza<span>Una riga per spiegarla</span></li>
+        <li>Terza competenza<span>Una riga per spiegarla</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sezione-contatti contenitore" id="contatti" aria-labelledby="titolo-contatti">
+    <h2 class="titolo-sezione" id="titolo-contatti">Scrivimi</h2>
+    <a class="contatto-grande" href="mailto:ciao@tuodominio.it">ciao@tuodominio.it</a>
+    <ul class="altri-contatti">
+      <li><a href="#">LinkedIn</a></li>
+      <li><a href="#">GitHub</a></li>
+      <li><a href="#">Instagram</a></li>
+    </ul>
+  </section>
+</main>
+
+<footer class="contenitore piede">
+  <small>© 2026 Il Tuo Nome. Fatto a mano.</small>
+</footer>
+
+<script>
+  // Apri e chiudi le carte
+  const carte = document.querySelectorAll('.carta');
+  carte.forEach((carta) => {
+    const bottone = carta.querySelector('.carta-testa');
+    bottone.addEventListener('click', () => {
+      const aperta = carta.classList.toggle('aperta');
+      bottone.setAttribute('aria-expanded', String(aperta));
+    });
+  });
+
+  // Le carte entrano nel portafoglio quando la pila compare sullo schermo
+  const pila = document.getElementById('pila');
+  const mostra = () => { pila.classList.remove('nascosta'); pila.classList.add('pronta'); };
+  if ('IntersectionObserver' in window) {
+    const osservatore = new IntersectionObserver((voci) => {
+      if (voci.some((v) => v.isIntersecting)) { mostra(); osservatore.disconnect(); }
+    }, { threshold: 0.15 });
+    osservatore.observe(pila);
+  } else {
+    mostra();
+  }
+</script>
+</body>
+</html>
