@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>reload</title>
-<meta name="claude:search" content="Pagina bio-link personale in italiano, stile guns.lol: schermata scura con scritta clicca per entrare, poi una scheda centrale in vetro con foto profilo di una statua d'angelo, nome reload, bio che si scrive da sola, icone social e link ai progetti. Blu cobalto su notte.">
+<meta name="claude:search" content="Pagina bio-link personale in italiano, stile guns.lol: schermata scura con scritta clicca per entrare, poi una scheda centrale in vetro con foto profilo di una statua d'angelo, nome reload, bio che si scrive da sola e icone social. Blu cobalto su notte.">
 <meta name="description" content="reload: link e progetti.">
 <meta name="theme-color" content="#070A1C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -144,37 +144,6 @@
   .social a:hover { transform: translateY(-3px); background: var(--cobalto); box-shadow: 0 10px 24px -8px rgba(39, 64, 240, 0.9); }
   .social svg { width: 21px; height: 21px; fill: currentColor; }
 
-  /* Progetti */
-  .link-lista { list-style: none; display: grid; gap: 0.65rem; margin: 1.4rem 0 0; padding: 0; }
-  .link-lista a {
-    --barra: var(--cobalto);
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem;
-    padding: 0.9rem 1.1rem 0.9rem 1.3rem;
-    position: relative; overflow: hidden;
-    border: 1px solid var(--filo);
-    border-radius: 16px;
-    background: var(--vetro);
-    color: var(--bianco);
-    text-decoration: none; text-align: left;
-    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-  }
-  .link-lista a::before {
-    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--barra);
-  }
-  .link-lista li:nth-child(2) a { --barra: var(--sole); }
-  .link-lista li:nth-child(3) a { --barra: var(--cielo); }
-  .link-lista a:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); }
-  .link-titolo { font-weight: 700; letter-spacing: -0.01em; }
-  .link-tipo { color: var(--tenue); font-size: 0.9rem; }
-
-  @media (max-width: 420px) {
-    .social { gap: 0.4rem; }
-    .social a { width: 42px; height: 42px; }
-    .scheda { padding-inline: 1.1rem; }
-  }
-
-  .scheda-piede { margin: 1.5rem 0 0; color: var(--tenue); font-size: 0.95rem; }
-  .scheda-piede a { color: var(--cielo); text-underline-offset: 4px; }
 
   .nascosto-visivo {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
@@ -186,7 +155,7 @@
     .dentro .scena, .ingresso { transition: none; }
     .bio-testo::after { animation: none; }
     .scheda { transition: none; }
-    .social a, .link-lista a { transition: none; }
+    .social a { transition: none; }
   }
 </style>
 </head>
@@ -219,14 +188,6 @@
       <li><a href="#" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a></li>
       <li><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
     </ul>
-
-    <ul class="link-lista" aria-label="Progetti">
-      <li><a href="#"><span class="link-titolo">Titolo del primo progetto</span><span class="link-tipo">Sito web</span></a></li>
-      <li><a href="#"><span class="link-titolo">Titolo del secondo progetto</span><span class="link-tipo">App</span></a></li>
-      <li><a href="#"><span class="link-titolo">Titolo del terzo progetto</span><span class="link-tipo">Grafica</span></a></li>
-    </ul>
-
-    <p class="scheda-piede">Scrivimi a <a href="mailto:ciao@tuodominio.it">ciao@tuodominio.it</a></p>
   </article>
 </main>
 
