@@ -194,31 +194,26 @@
   }
 
 
-  /* ---------- Lettore musica ---------- */
-  .lettore {
+  /* ---------- Video musicale (YouTube) ---------- */
+  .video {
     position: fixed; left: 50%; bottom: 1rem; z-index: 5;
     transform: translate(-50%, 24px);
-    width: min(calc(100% - 2rem), 27rem);
+    width: min(calc(100% - 1.5rem), 29rem);
     direction: ltr;
-    padding: 0.7rem 0.9rem 0.6rem;
-    background: rgba(10, 14, 38, 0.72);
-    border: 1px solid var(--filo);
-    border-radius: 22px;
-    -webkit-backdrop-filter: blur(18px) saturate(140%); backdrop-filter: blur(18px) saturate(140%);
+    opacity: 0; visibility: hidden;
+  }
+  .dentro .video {
+    opacity: 1; visibility: visible; transform: translate(-50%, 0);
+    transition: opacity 0.7s ease 1.1s, transform 0.7s cubic-bezier(.2,.8,.2,1) 1.1s;
+  }
+  .video-riga { display: flex; align-items: center; gap: 0.4rem; }
+  .video-cornice {
+    position: relative; flex: 1; min-width: 0; height: 200px;
+    background: #000; border-radius: 14px; overflow: hidden;
     box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.9);
-    opacity: 0; visibility: hidden;
   }
-  .spotify {
-    position: fixed; left: 50%; bottom: 1rem; z-index: 5;
-    transform: translate(-50%, 24px);
-    width: min(calc(100% - 2rem), 27rem);
-    direction: ltr;
-    opacity: 0; visibility: hidden;
-  }
-  .spotify-riga { display: flex; align-items: center; gap: 0.4rem; }
-  .spotify-riga > div { flex: 1; min-width: 0; }
-  .spotify iframe { display: block; width: 100%; height: 80px; border: 0; border-radius: 14px; box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.9); }
-  .spotify-tasto {
+  .video-cornice iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .video-tasto, .volume-bottone {
     flex: none; display: grid; place-items: center;
     width: 40px; height: 40px; padding: 0; cursor: pointer;
     color: var(--bianco); background: rgba(10, 14, 38, 0.72);
@@ -226,44 +221,35 @@
     -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
     transition: background 0.2s ease;
   }
-  .spotify-tasto:hover { background: rgba(39, 64, 240, 0.45); }
-  .spotify-tasto[hidden] { display: none; }
-  .spotify-tasto svg { width: 20px; height: 20px; fill: currentColor; }
-  .dentro .spotify {
-    opacity: 1; visibility: visible; transform: translate(-50%, 0);
-    transition: opacity 0.7s ease 1.1s, transform 0.7s cubic-bezier(.2,.8,.2,1) 1.1s;
+  .video-tasto:hover, .volume-bottone:hover { background: rgba(39, 64, 240, 0.45); }
+  .video-tasto[hidden] { display: none; }
+  .video-tasto svg, .volume-bottone svg { width: 20px; height: 20px; fill: currentColor; }
+  .video-errore {
+    position: absolute; left: 0.5rem; right: 0.5rem; bottom: 0.5rem; z-index: 2;
+    padding: 0.5rem 0.75rem; text-align: center; font-size: 0.9rem; font-weight: 600;
+    background: rgba(10, 14, 38, 0.92); border-radius: 10px;
   }
-  .lettore[hidden] { display: none; }
-  .dentro .lettore {
-    opacity: 1; visibility: visible; transform: translate(-50%, 0);
-    transition: opacity 0.7s ease 1.1s, transform 0.7s cubic-bezier(.2,.8,.2,1) 1.1s;
+  .video-errore a { color: var(--sole); }
+  .video-errore[hidden] { display: none; }
+
+  /* ---------- Volume (in alto a sinistra) ---------- */
+  .volume {
+    position: fixed; top: 1rem; left: 1rem; z-index: 20;
+    direction: ltr;
+    display: flex; align-items: center;
+    padding: 2px;
+    background: rgba(7, 10, 28, 0.6);
+    border: 1px solid var(--filo); border-radius: 999px;
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    opacity: 0; visibility: hidden;
   }
-  .lettore-riga { display: flex; align-items: center; gap: 0.75rem; }
-  .lettore-tasti { display: flex; align-items: center; gap: 0.15rem; flex: none; }
-  .lettore button {
-    display: grid; place-items: center;
-    width: 38px; height: 38px; padding: 0;
-    color: var(--bianco); background: none; border: 0; border-radius: 50%; cursor: pointer;
-    transition: background 0.2s ease, transform 0.2s ease;
-  }
-  .lettore button:hover { background: rgba(255, 255, 255, 0.12); }
-  .lettore button svg { width: 22px; height: 22px; fill: currentColor; }
-  .lettore .l-play { width: 44px; height: 44px; background: var(--bianco); color: var(--notte); }
-  .lettore .l-play:hover { background: var(--sole); transform: scale(1.06); }
-  .lettore .l-play svg { width: 24px; height: 24px; }
-  .lettore button[hidden] { display: none; }
-  .lettore-info { flex: 1; min-width: 0; text-align: start; }
-  .lettore-info p { margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .l-titolo { font-weight: 700; font-size: 0.98rem; line-height: 1.25; }
-  .l-artista { color: var(--tenue); font-size: 0.85rem; line-height: 1.25; }
-  .lettore-volume { display: flex; align-items: center; flex: none; }
-  .lettore-volume[hidden] { display: none; }
-  .lettore input[type="range"] { accent-color: var(--sole); cursor: pointer; margin: 0; }
-  .l-vol { width: 84px; }
-  .l-prog { display: block; width: 100%; margin-top: 0.35rem !important; height: 14px; }
-  @media (max-width: 520px) {
-    .l-vol { display: none; }
-  }
+  .volume[hidden] { display: none; }
+  .dentro .volume { opacity: 1; visibility: visible; transition: opacity 0.6s ease 0.8s; }
+  .volume-bottone { border: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none; width: 38px; height: 38px; }
+  .volume-pannello { width: 0; overflow: hidden; opacity: 0; transition: width 0.25s ease, opacity 0.25s ease; }
+  .volume:hover .volume-pannello, .volume:focus-within .volume-pannello { width: 104px; opacity: 1; }
+  .volume-pannello input { width: 92px; margin: 0 10px 0 2px; vertical-align: middle; accent-color: var(--sole); cursor: pointer; }
+  @media (hover: none) { .volume-pannello { width: 104px; opacity: 1; } }
 
   .nascosto-visivo {
     position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
@@ -276,7 +262,7 @@
     .bio-testo::after { animation: none; }
     .scheda { transition: none; }
     .lingua-bottone { transition: none; }
-    .dentro .lettore, .dentro .spotify, .lettore button, .spotify-tasto { transition: none; }
+    .dentro .video, .dentro .volume, .volume-pannello, .video-tasto, .volume-bottone { transition: none; }
     .social a { transition: none; }
   }
 </style>
@@ -320,39 +306,22 @@
   </article>
 </main>
 
-<section class="spotify" id="spotify" aria-label="Spotify">
-  <div class="spotify-riga">
-    <button type="button" class="spotify-tasto" id="sp-prec" data-i18n-aria="prec" aria-label="Brano precedente" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg></button>
-    <div id="sp-incorpora">
-      <iframe title="Spotify" loading="lazy"
-        src="https://open.spotify.com/embed/track/6gBFPUFcJLzWGx4lenP6h2?utm_source=generator&amp;theme=0"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-    </div>
-    <button type="button" class="spotify-tasto" id="sp-succ" data-i18n-aria="succ" aria-label="Brano successivo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg></button>
-  </div>
-</section>
+<div class="volume" id="volume">
+  <button type="button" class="volume-bottone" id="v-muto" aria-label="Disattiva audio">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="v-onde" d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+  </button>
+  <div class="volume-pannello"><input type="range" id="v-slider" min="0" max="100" value="60" aria-label="Volume"></div>
+</div>
 
-<section class="lettore" id="lettore" data-i18n-aria="audio" aria-label="Musica" hidden>
-  <div class="lettore-riga">
-    <div class="lettore-tasti">
-      <button type="button" id="l-prec" data-i18n-aria="prec" aria-label="Brano precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg></button>
-      <button type="button" class="l-play" id="l-play" aria-label="Riproduci">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path id="l-play-icona" d="M8 5v14l11-7z"/></svg>
-      </button>
-      <button type="button" id="l-succ" data-i18n-aria="succ" aria-label="Brano successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg></button>
+<section class="video" id="video" aria-label="Musica">
+  <div class="video-riga">
+    <button type="button" class="video-tasto" id="yt-prec" data-i18n-aria="prec" aria-label="Brano precedente" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg></button>
+    <div class="video-cornice">
+      <div id="yt-player"></div>
+      <p class="video-errore" id="yt-errore" hidden><a id="yt-link" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" data-i18n="ytapri">Apri su YouTube</a></p>
     </div>
-    <div class="lettore-info" aria-live="polite">
-      <p class="l-titolo" id="l-titolo"></p>
-      <p class="l-artista" id="l-artista"></p>
-    </div>
-    <div class="lettore-volume" id="l-volume-box">
-      <button type="button" id="l-muto" aria-label="Disattiva audio">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path id="l-muto-icona" d="M15.5 8.5a5 5 0 010 7M18 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      </button>
-      <input type="range" class="l-vol" id="l-vol" min="0" max="100" value="50" data-i18n-aria="vol" aria-label="Volume">
-    </div>
+    <button type="button" class="video-tasto" id="yt-succ" data-i18n-aria="succ" aria-label="Brano successivo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg></button>
   </div>
-  <input type="range" class="l-prog" id="l-prog" min="0" max="1000" value="0" step="1" data-i18n-aria="prog" aria-label="Posizione nel brano">
 </section>
 
 <script>
@@ -362,27 +331,27 @@
 
   // ---------- Lingue e testi (modifica qui le frasi della bio) ----------
   const LINGUE = {
-    it: { nome: 'Italiano', prec: 'Brano precedente', play: 'Riproduci', pausa: 'Pausa', succ: 'Brano successivo', vol: 'Volume', muto: 'Disattiva audio', riatt: 'Riattiva audio', audio: 'Musica', prog: 'Posizione nel brano', entra: 'clicca per entrare', foto: 'Foto profilo di reload: statua di un angelo in controluce', social: 'Social', lingua: 'Lingua',
+    it: { nome: 'Italiano', ytapri: 'Apri su YouTube', prec: 'Brano precedente', play: 'Riproduci', pausa: 'Pausa', succ: 'Brano successivo', vol: 'Volume', muto: 'Disattiva audio', riatt: 'Riattiva audio', audio: 'Musica', prog: 'Posizione nel brano', entra: 'clicca per entrare', foto: 'Foto profilo di reload: statua di un angelo in controluce', social: 'Social', lingua: 'Lingua',
           frasi: ['Designer e sviluppatore'] },
-    en: { nome: 'English', prec: 'Previous track', play: 'Play', pausa: 'Pause', succ: 'Next track', vol: 'Volume', muto: 'Mute', riatt: 'Unmute', audio: 'Music', prog: 'Position in track', entra: 'click to enter', foto: 'Profile photo of reload: silhouette of an angel statue against the sky', social: 'Social links', lingua: 'Language',
+    en: { nome: 'English', ytapri: 'Open on YouTube', prec: 'Previous track', play: 'Play', pausa: 'Pause', succ: 'Next track', vol: 'Volume', muto: 'Mute', riatt: 'Unmute', audio: 'Music', prog: 'Position in track', entra: 'click to enter', foto: 'Profile photo of reload: silhouette of an angel statue against the sky', social: 'Social links', lingua: 'Language',
           frasi: ['Designer and developer'] },
-    es: { nome: 'Español', prec: 'Pista anterior', play: 'Reproducir', pausa: 'Pausa', succ: 'Pista siguiente', vol: 'Volumen', muto: 'Silenciar', riatt: 'Activar sonido', audio: 'Música', prog: 'Posición en la pista', entra: 'haz clic para entrar', foto: 'Foto de perfil de reload: silueta de una estatua de ángel a contraluz', social: 'Redes sociales', lingua: 'Idioma',
+    es: { nome: 'Español', ytapri: 'Abrir en YouTube', prec: 'Pista anterior', play: 'Reproducir', pausa: 'Pausa', succ: 'Pista siguiente', vol: 'Volumen', muto: 'Silenciar', riatt: 'Activar sonido', audio: 'Música', prog: 'Posición en la pista', entra: 'haz clic para entrar', foto: 'Foto de perfil de reload: silueta de una estatua de ángel a contraluz', social: 'Redes sociales', lingua: 'Idioma',
           frasi: ['Diseñador y desarrollador'] },
-    fr: { nome: 'Français', prec: 'Titre précédent', play: 'Lecture', pausa: 'Pause', succ: 'Titre suivant', vol: 'Volume', muto: 'Couper le son', riatt: 'Réactiver le son', audio: 'Musique', prog: 'Position dans le titre', entra: 'cliquez pour entrer', foto: 'Photo de profil de reload : statue d’ange en contre-jour', social: 'Réseaux sociaux', lingua: 'Langue',
+    fr: { nome: 'Français', ytapri: 'Ouvrir sur YouTube', prec: 'Titre précédent', play: 'Lecture', pausa: 'Pause', succ: 'Titre suivant', vol: 'Volume', muto: 'Couper le son', riatt: 'Réactiver le son', audio: 'Musique', prog: 'Position dans le titre', entra: 'cliquez pour entrer', foto: 'Photo de profil de reload : statue d’ange en contre-jour', social: 'Réseaux sociaux', lingua: 'Langue',
           frasi: ['Designer et développeur'] },
-    de: { nome: 'Deutsch', prec: 'Vorheriger Titel', play: 'Wiedergabe', pausa: 'Pause', succ: 'Nächster Titel', vol: 'Lautstärke', muto: 'Stummschalten', riatt: 'Ton einschalten', audio: 'Musik', prog: 'Position im Titel', entra: 'zum Eintreten klicken', foto: 'Profilbild von reload: Engelsstatue im Gegenlicht', social: 'Soziale Netzwerke', lingua: 'Sprache',
+    de: { nome: 'Deutsch', ytapri: 'Auf YouTube öffnen', prec: 'Vorheriger Titel', play: 'Wiedergabe', pausa: 'Pause', succ: 'Nächster Titel', vol: 'Lautstärke', muto: 'Stummschalten', riatt: 'Ton einschalten', audio: 'Musik', prog: 'Position im Titel', entra: 'zum Eintreten klicken', foto: 'Profilbild von reload: Engelsstatue im Gegenlicht', social: 'Soziale Netzwerke', lingua: 'Sprache',
           frasi: ['Designer und Entwickler'] },
-    pt: { nome: 'Português', prec: 'Faixa anterior', play: 'Reproduzir', pausa: 'Pausar', succ: 'Próxima faixa', vol: 'Volume', muto: 'Silenciar', riatt: 'Ativar som', audio: 'Música', prog: 'Posição na faixa', entra: 'clique para entrar', foto: 'Foto de perfil de reload: estátua de anjo em contraluz', social: 'Redes sociais', lingua: 'Idioma',
+    pt: { nome: 'Português', ytapri: 'Abrir no YouTube', prec: 'Faixa anterior', play: 'Reproduzir', pausa: 'Pausar', succ: 'Próxima faixa', vol: 'Volume', muto: 'Silenciar', riatt: 'Ativar som', audio: 'Música', prog: 'Posição na faixa', entra: 'clique para entrar', foto: 'Foto de perfil de reload: estátua de anjo em contraluz', social: 'Redes sociais', lingua: 'Idioma',
           frasi: ['Designer e desenvolvedor'] },
-    ja: { nome: '日本語', prec: '前の曲', play: '再生', pausa: '一時停止', succ: '次の曲', vol: '音量', muto: 'ミュート', riatt: 'ミュート解除', audio: '音楽', prog: '再生位置', entra: 'クリックして入る', foto: 'reloadのプロフィール写真：逆光の天使像', social: 'ソーシャルリンク', lingua: '言語',
+    ja: { nome: '日本語', ytapri: 'YouTubeで開く', prec: '前の曲', play: '再生', pausa: '一時停止', succ: '次の曲', vol: '音量', muto: 'ミュート', riatt: 'ミュート解除', audio: '音楽', prog: '再生位置', entra: 'クリックして入る', foto: 'reloadのプロフィール写真：逆光の天使像', social: 'ソーシャルリンク', lingua: '言語',
           frasi: ['デザイナー兼開発者'] },
-    zh: { nome: '中文', prec: '上一首', play: '播放', pausa: '暂停', succ: '下一首', vol: '音量', muto: '静音', riatt: '取消静音', audio: '音乐', prog: '播放进度', entra: '点击进入', foto: 'reload 的头像：逆光下的天使雕像', social: '社交链接', lingua: '语言',
+    zh: { nome: '中文', ytapri: '在 YouTube 上打开', prec: '上一首', play: '播放', pausa: '暂停', succ: '下一首', vol: '音量', muto: '静音', riatt: '取消静音', audio: '音乐', prog: '播放进度', entra: '点击进入', foto: 'reload 的头像：逆光下的天使雕像', social: '社交链接', lingua: '语言',
           frasi: ['设计师兼开发者'] },
-    ko: { nome: '한국어', prec: '이전 곡', play: '재생', pausa: '일시정지', succ: '다음 곡', vol: '음량', muto: '음소거', riatt: '음소거 해제', audio: '음악', prog: '재생 위치', entra: '클릭하여 입장', foto: 'reload 프로필 사진: 역광 속 천사 조각상', social: '소셜 링크', lingua: '언어',
+    ko: { nome: '한국어', ytapri: 'YouTube에서 열기', prec: '이전 곡', play: '재생', pausa: '일시정지', succ: '다음 곡', vol: '음량', muto: '음소거', riatt: '음소거 해제', audio: '음악', prog: '재생 위치', entra: '클릭하여 입장', foto: 'reload 프로필 사진: 역광 속 천사 조각상', social: '소셜 링크', lingua: '언어',
           frasi: ['디자이너 겸 개발자'] },
-    fa: { nome: 'فارسی', prec: 'آهنگ قبلی', play: 'پخش', pausa: 'توقف', succ: 'آهنگ بعدی', vol: 'صدا', muto: 'بی‌صدا', riatt: 'فعال‌سازی صدا', audio: 'موسیقی', prog: 'موقعیت آهنگ', dir: 'rtl', entra: 'برای ورود کلیک کنید', foto: 'تصویر پروفایل reload: مجسمهٔ فرشته در برابر آسمان', social: 'شبکه‌های اجتماعی', lingua: 'زبان',
+    fa: { nome: 'فارسی', ytapri: 'باز کردن در یوتیوب', prec: 'آهنگ قبلی', play: 'پخش', pausa: 'توقف', succ: 'آهنگ بعدی', vol: 'صدا', muto: 'بی‌صدا', riatt: 'فعال‌سازی صدا', audio: 'موسیقی', prog: 'موقعیت آهنگ', dir: 'rtl', entra: 'برای ورود کلیک کنید', foto: 'تصویر پروفایل reload: مجسمهٔ فرشته در برابر آسمان', social: 'شبکه‌های اجتماعی', lingua: 'زبان',
           frasi: ['طراح و توسعه‌دهنده'] },
-    ar: { nome: 'العربية', prec: 'المقطع السابق', play: 'تشغيل', pausa: 'إيقاف مؤقت', succ: 'المقطع التالي', vol: 'مستوى الصوت', muto: 'كتم الصوت', riatt: 'إلغاء الكتم', audio: 'الموسيقى', prog: 'موضع التشغيل', dir: 'rtl', entra: 'انقر للدخول', foto: 'صورة reload الشخصية: تمثال ملاك في ضوء خلفي', social: 'روابط التواصل الاجتماعي', lingua: 'اللغة',
+    ar: { nome: 'العربية', ytapri: 'فتح على يوتيوب', prec: 'المقطع السابق', play: 'تشغيل', pausa: 'إيقاف مؤقت', succ: 'المقطع التالي', vol: 'مستوى الصوت', muto: 'كتم الصوت', riatt: 'إلغاء الكتم', audio: 'الموسيقى', prog: 'موضع التشغيل', dir: 'rtl', entra: 'انقر للدخول', foto: 'صورة reload الشخصية: تمثال ملاك في ضوء خلفي', social: 'روابط التواصل الاجتماعي', lingua: 'اللغة',
           frasi: ['مصمم ومطور'] }
   };
   const PREDEFINITA = 'it';
@@ -480,126 +449,64 @@
     else if (e.key === 'ArrowUp') { e.preventDefault(); voci[(k - 1 + voci.length) % voci.length].focus(); }
   });
 
-  // ---------- Lettore musica (aggiungi i brani qui: file dentro public/musica/) ----------
-  const BRANI = [
-    // { titolo: 'Titolo del brano', artista: 'Nome artista', file: 'musica/nome-file.mp3' },
-  ];
-  const audio = new Audio();
-  audio.preload = 'metadata';
-  let corrente = 0;
-  const lettore = el('lettore');
-  const ICONA_PLAY = 'M8 5v14l11-7z';
-  const ICONA_PAUSA = 'M6 5h4v14H6zM14 5h4v14h-4z';
+  // ---------- Musica da YouTube (lettore ufficiale, con volume) ----------
+  const VIDEO = ['xpVfcZ0ZcFM', 'Dst9gZkq1a8'];
+  const iOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let yt = null, ytPronto = false, ytDaAvviare = false, muto = false;
+  let volume = 60;
+  try { const v = parseInt(localStorage.getItem('volumeYt'), 10); if (v >= 0 && v <= 100) volume = v; } catch (e) { /* ignora */ }
+  el('v-slider').value = volume;
+  if (iOS) el('volume').hidden = true; // su iPhone e iPad il volume è solo dei tasti del telefono
 
-  function formatta(t) {
-    if (!isFinite(t)) return '0:00';
-    return Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
-  }
-  function etichetteLettore() {
+  function aggiornaVolumeUI() {
     const t = LINGUE[lingua];
-    el('l-play').setAttribute('aria-label', audio.paused ? t.play : t.pausa);
-    el('l-muto').setAttribute('aria-label', (audio.muted || audio.volume === 0) ? t.riatt : t.muto);
+    el('v-onde').style.opacity = (muto || volume === 0) ? '0.2' : '1';
+    el('v-muto').setAttribute('aria-label', (muto || volume === 0) ? t.riatt : t.muto);
+    el('v-slider').setAttribute('aria-label', t.vol);
+    el('v-slider').value = muto ? 0 : volume;
   }
-  function carica(i, suona) {
-    corrente = (i + BRANI.length) % BRANI.length;
-    const b = BRANI[corrente];
-    audio.src = b.file;
-    el('l-titolo').textContent = b.titolo;
-    el('l-artista').textContent = b.artista || '';
-    el('l-prog').value = 0;
-    if ('mediaSession' in navigator) {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: b.titolo, artist: b.artista || '' });
-    }
-    if (suona) audio.play().catch(() => { /* il browser può bloccare l'avvio */ });
-  }
-  function avviaMusica() {
-    if (!BRANI.length) return;
-    if (!audio.src) carica(0, true); else audio.play().catch(() => {});
-  }
-  if (BRANI.length) {
-    lettore.hidden = false;
-    if (BRANI.length === 1) { audio.loop = true; el('l-prec').hidden = true; el('l-succ').hidden = true; }
+  function etichetteLettore() { aggiornaVolumeUI(); }
 
-    // Volume (su iPhone il volume si regola coi tasti del telefono: lì lo slider sparisce)
-    let volume = 0.5;
-    try { const v = parseFloat(localStorage.getItem('volume')); if (v >= 0 && v <= 1) volume = v; } catch (e) { /* ignora */ }
-    audio.volume = volume;
-    if (Math.abs(audio.volume - volume) > 0.01) el('l-volume-box').hidden = true;
-    el('l-vol').value = Math.round(volume * 100);
-    el('l-vol').addEventListener('input', (e) => {
-      audio.muted = false;
-      audio.volume = e.target.value / 100;
-      try { localStorage.setItem('volume', String(audio.volume)); } catch (err) { /* ignora */ }
-    });
-    el('l-muto').addEventListener('click', () => { audio.muted = !audio.muted; });
-    audio.addEventListener('volumechange', () => {
-      el('l-muto-icona').style.opacity = (audio.muted || audio.volume === 0) ? '0.25' : '1';
-      el('l-vol').value = audio.muted ? 0 : Math.round(audio.volume * 100);
-      etichetteLettore();
-    });
-
-    // Riproduzione
-    el('l-play').addEventListener('click', () => {
-      if (!audio.src) carica(corrente, true);
-      else if (audio.paused) audio.play().catch(() => {}); else audio.pause();
-    });
-    el('l-prec').addEventListener('click', () => {
-      if (audio.currentTime > 3) audio.currentTime = 0; else carica(corrente - 1, true);
-    });
-    el('l-succ').addEventListener('click', () => carica(corrente + 1, true));
-    audio.addEventListener('ended', () => carica(corrente + 1, true));
-    audio.addEventListener('play', () => { el('l-play-icona').setAttribute('d', ICONA_PAUSA); etichetteLettore(); });
-    audio.addEventListener('pause', () => { el('l-play-icona').setAttribute('d', ICONA_PLAY); etichetteLettore(); });
-
-    // Barra del brano
-    const prog = el('l-prog');
-    let trascino = false;
-    audio.addEventListener('timeupdate', () => {
-      if (trascino || !audio.duration) return;
-      prog.value = Math.round(audio.currentTime / audio.duration * 1000);
-      prog.setAttribute('aria-valuetext', formatta(audio.currentTime) + ' / ' + formatta(audio.duration));
-    });
-    prog.addEventListener('input', () => { trascino = true; });
-    prog.addEventListener('change', () => {
-      if (audio.duration) audio.currentTime = prog.value / 1000 * audio.duration;
-      trascino = false;
-    });
-
-    // Tasti multimediali del telefono o della tastiera
-    if ('mediaSession' in navigator) {
-      navigator.mediaSession.setActionHandler('play', () => audio.play());
-      navigator.mediaSession.setActionHandler('pause', () => audio.pause());
-      navigator.mediaSession.setActionHandler('previoustrack', () => carica(corrente - 1, true));
-      navigator.mediaSession.setActionHandler('nexttrack', () => carica(corrente + 1, true));
-    }
-    carica(0, false);
-  }
-
-  // ---------- Spotify: due brani con avanti e indietro (lettore ufficiale) ----------
-  const SPOTIFY = ['spotify:track:6gBFPUFcJLzWGx4lenP6h2', 'spotify:track:6DCZcSspjsKoFjzjrWoCdn'];
-  let spIndice = 0;
-  let spControllo = null;
-  let spUltimoCambio = 0;
-  function spVai(i) {
-    if (!spControllo) return;
-    spIndice = (i + SPOTIFY.length) % SPOTIFY.length;
-    spUltimoCambio = Date.now();
-    spControllo.loadUri(SPOTIFY[spIndice]);
-    spControllo.play();
-  }
-  window.onSpotifyIframeApiReady = (api) => {
-    api.createController(el('sp-incorpora'), { uri: SPOTIFY[0], width: '100%', height: 80, theme: 0 }, (controllo) => {
-      spControllo = controllo;
-      if (SPOTIFY.length > 1) { el('sp-prec').hidden = false; el('sp-succ').hidden = false; }
-      // A fine brano (o fine anteprima) passa al successivo
-      controllo.addListener('playback_update', (e) => {
-        const d = e.data;
-        if (d && d.duration > 0 && d.position >= d.duration - 400 && Date.now() - spUltimoCambio > 3000) spVai(spIndice + 1);
-      });
+  window.onYouTubeIframeAPIReady = () => {
+    yt = new YT.Player('yt-player', {
+      width: '100%', height: '100%', videoId: VIDEO[0],
+      playerVars: { playsinline: 1, rel: 0, modestbranding: 1, controls: 1, loop: 1, playlist: VIDEO.slice(1).join(','), origin: location.origin },
+      events: {
+        onReady: () => {
+          ytPronto = true;
+          yt.setVolume(volume);
+          if (VIDEO.length > 1) { el('yt-prec').hidden = false; el('yt-succ').hidden = false; }
+          if (ytDaAvviare) yt.playVideo();
+        },
+        onError: () => {
+          let id = VIDEO[0];
+          try { id = yt.getVideoData().video_id || id; } catch (e) { /* ignora */ }
+          el('yt-link').href = 'https://www.youtube.com/watch?v=' + id;
+          el('yt-errore').hidden = false;
+        },
+        onStateChange: (e) => { if (e.data === 1) el('yt-errore').hidden = true; }
+      }
     });
   };
-  el('sp-prec').addEventListener('click', () => spVai(spIndice - 1));
-  el('sp-succ').addEventListener('click', () => spVai(spIndice + 1));
+  function ytAvvia() {
+    ytDaAvviare = true;
+    if (ytPronto) yt.playVideo();
+  }
+  el('yt-prec').addEventListener('click', () => { el('yt-errore').hidden = true; yt.previousVideo(); });
+  el('yt-succ').addEventListener('click', () => { el('yt-errore').hidden = true; yt.nextVideo(); });
+  el('v-slider').addEventListener('input', (e) => {
+    volume = parseInt(e.target.value, 10);
+    muto = false;
+    if (ytPronto) { yt.setVolume(volume); yt.unMute(); }
+    try { localStorage.setItem('volumeYt', String(volume)); } catch (err) { /* ignora */ }
+    aggiornaVolumeUI();
+  });
+  el('v-muto').addEventListener('click', () => {
+    if (volume === 0 && !muto) { volume = 40; el('v-slider').value = 40; if (ytPronto) yt.setVolume(40); }
+    else muto = !muto;
+    if (ytPronto) { muto ? yt.mute() : yt.unMute(); }
+    aggiornaVolumeUI();
+  });
 
   // ---------- Ingresso ----------
   const ingresso = el('ingresso');
@@ -607,7 +514,7 @@
   ingresso.addEventListener('click', () => {
     corpo.classList.add('dentro');
     avviaBio();
-    avviaMusica();
+    ytAvvia();
   });
 
   applicaLingua(lingua);
@@ -625,6 +532,6 @@
     scheda.addEventListener('pointerleave', () => { scheda.style.transform = ''; });
   }
 </script>
-<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
+<script src="https://www.youtube.com/iframe_api" async></script>
 </body>
 </html>
