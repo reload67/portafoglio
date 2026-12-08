@@ -215,7 +215,20 @@
     direction: ltr;
     opacity: 0; visibility: hidden;
   }
+  .spotify-riga { display: flex; align-items: center; gap: 0.4rem; }
+  .spotify-riga > div { flex: 1; min-width: 0; }
   .spotify iframe { display: block; width: 100%; height: 80px; border: 0; border-radius: 14px; box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.9); }
+  .spotify-tasto {
+    flex: none; display: grid; place-items: center;
+    width: 40px; height: 40px; padding: 0; cursor: pointer;
+    color: var(--bianco); background: rgba(10, 14, 38, 0.72);
+    border: 1px solid var(--filo); border-radius: 50%;
+    -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    transition: background 0.2s ease;
+  }
+  .spotify-tasto:hover { background: rgba(39, 64, 240, 0.45); }
+  .spotify-tasto[hidden] { display: none; }
+  .spotify-tasto svg { width: 20px; height: 20px; fill: currentColor; }
   .dentro .spotify {
     opacity: 1; visibility: visible; transform: translate(-50%, 0);
     transition: opacity 0.7s ease 1.1s, transform 0.7s cubic-bezier(.2,.8,.2,1) 1.1s;
@@ -263,7 +276,7 @@
     .bio-testo::after { animation: none; }
     .scheda { transition: none; }
     .lingua-bottone { transition: none; }
-    .dentro .lettore, .dentro .spotify, .lettore button { transition: none; }
+    .dentro .lettore, .dentro .spotify, .lettore button, .spotify-tasto { transition: none; }
     .social a { transition: none; }
   }
 </style>
@@ -308,9 +321,15 @@
 </main>
 
 <section class="spotify" id="spotify" aria-label="Spotify">
-  <iframe title="Spotify" loading="lazy"
-    src="https://open.spotify.com/embed/track/6gBFPUFcJLzWGx4lenP6h2?utm_source=generator&amp;theme=0"
-    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+  <div class="spotify-riga">
+    <button type="button" class="spotify-tasto" id="sp-prec" data-i18n-aria="prec" aria-label="Brano precedente" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2v12H6zM9.5 12 18 6v12z"/></svg></button>
+    <div id="sp-incorpora">
+      <iframe title="Spotify" loading="lazy"
+        src="https://open.spotify.com/embed/track/6gBFPUFcJLzWGx4lenP6h2?utm_source=generator&amp;theme=0"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    </div>
+    <button type="button" class="spotify-tasto" id="sp-succ" data-i18n-aria="succ" aria-label="Brano successivo" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 6h2v12h-2zM6 6l8.5 6L6 18z"/></svg></button>
+  </div>
 </section>
 
 <section class="lettore" id="lettore" data-i18n-aria="audio" aria-label="Musica" hidden>
@@ -556,6 +575,32 @@
     carica(0, false);
   }
 
+  // ---------- Spotify: due brani con avanti e indietro (lettore ufficiale) ----------
+  const SPOTIFY = ['spotify:track:6gBFPUFcJLzWGx4lenP6h2', 'spotify:track:6DCZcSspjsKoFjzjrWoCdn'];
+  let spIndice = 0;
+  let spControllo = null;
+  let spUltimoCambio = 0;
+  function spVai(i) {
+    if (!spControllo) return;
+    spIndice = (i + SPOTIFY.length) % SPOTIFY.length;
+    spUltimoCambio = Date.now();
+    spControllo.loadUri(SPOTIFY[spIndice]);
+    spControllo.play();
+  }
+  window.onSpotifyIframeApiReady = (api) => {
+    api.createController(el('sp-incorpora'), { uri: SPOTIFY[0], width: '100%', height: 80, theme: 0 }, (controllo) => {
+      spControllo = controllo;
+      if (SPOTIFY.length > 1) { el('sp-prec').hidden = false; el('sp-succ').hidden = false; }
+      // A fine brano (o fine anteprima) passa al successivo
+      controllo.addListener('playback_update', (e) => {
+        const d = e.data;
+        if (d && d.duration > 0 && d.position >= d.duration - 400 && Date.now() - spUltimoCambio > 3000) spVai(spIndice + 1);
+      });
+    });
+  };
+  el('sp-prec').addEventListener('click', () => spVai(spIndice - 1));
+  el('sp-succ').addEventListener('click', () => spVai(spIndice + 1));
+
   // ---------- Ingresso ----------
   const ingresso = el('ingresso');
   ingresso.focus();
@@ -580,5 +625,6 @@
     scheda.addEventListener('pointerleave', () => { scheda.style.transform = ''; });
   }
 </script>
+<script src="https://open.spotify.com/embed/iframe-api/v1" async></script>
 </body>
 </html>
