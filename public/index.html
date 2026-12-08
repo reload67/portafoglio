@@ -257,7 +257,7 @@
 
     <section class="presenza" id="presenza" aria-label="Stato su Discord">
       <div aria-live="polite">
-        <p class="presenza-stato"><span class="punto" aria-hidden="true"></span><span id="pf-stato">Discord non ancora collegato</span></p>
+        <p class="presenza-stato"><span class="punto" aria-hidden="true"></span><span id="pf-stato">Discord in collegamento</span></p>
         <p class="presenza-attivita" id="pf-att" hidden></p>
       </div>
       <img class="presenza-copertina" id="pf-cover" alt="" width="44" height="44" hidden>
@@ -332,11 +332,8 @@
     scheda.addEventListener('pointerleave', () => { scheda.style.transform = ''; });
   }
 
-  // ---------- Discord: foto, stato e attività in tempo reale (API pubblica Lanyard) ----------
-  // 1. Entra nel server Discord di Lanyard (discord.gg/lanyard) con il tuo account.
-  // 2. Scrivi qui sotto il tuo ID utente Discord (Impostazioni > Avanzate > Modalità sviluppatore,
-  //    poi tasto destro sul tuo profilo > Copia ID utente).
-  const DISCORD_ID = '1539366384520396873';
+  // ---------- Discord: foto, stato e attività in tempo reale ----------
+  // I dati arrivano dalla funzione /api/discord, che usa il bot Discord del sito.
 
   const etichette = { online: 'Online', idle: 'Assente', dnd: 'Non disturbare', offline: 'Offline' };
   const classi = { online: 'online', idle: 'assente', dnd: 'occupato', offline: 'spento' };
@@ -388,9 +385,9 @@
 
   async function aggiornaDiscord() {
     try {
-      const r = await fetch('https://api.lanyard.rest/v1/users/' + DISCORD_ID);
+      const r = await fetch('/api/discord');
       const json = await r.json();
-      if (!json.success) throw new Error('lanyard');
+      if (!json.success) throw new Error(json.error || 'discord');
       mostra(json.data);
     } catch (e) {
       scheda.dataset.stato = 'spento';
@@ -399,10 +396,8 @@
     }
   }
 
-  if (DISCORD_ID) {
-    aggiornaDiscord();
-    setInterval(aggiornaDiscord, 30000);
-  }
+  aggiornaDiscord();
+  setInterval(aggiornaDiscord, 60000);
 </script>
 </body>
 </html>
