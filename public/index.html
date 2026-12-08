@@ -47,16 +47,19 @@
   /* ---------- Sfondo ---------- */
   .sfondo {
     position: fixed; inset: 0; z-index: 0; overflow: hidden;
-    background:
-      radial-gradient(60vmax 60vmax at 15% 10%, rgba(39, 64, 240, 0.55), transparent 60%),
-      radial-gradient(50vmax 50vmax at 90% 85%, rgba(39, 64, 240, 0.35), transparent 60%),
-      radial-gradient(35vmax 35vmax at 70% 15%, rgba(201, 212, 255, 0.10), transparent 60%),
-      var(--notte);
+    background: #000 url("sfondo.jpg") center / cover no-repeat;
     animation: deriva 40s ease-in-out infinite alternate;
   }
+  .sfondo.gl { animation: none; }
+  .sfondo canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  /* velo scuro ai bordi: tiene leggibile la scheda sopra il cromo */
+  .sfondo::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(120% 90% at 50% 45%, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.6));
+  }
   @keyframes deriva {
-    from { transform: scale(1) translate3d(0, 0, 0); }
-    to { transform: scale(1.12) translate3d(-2%, 2%, 0); }
+    from { transform: scale(1.08) translate3d(0, 0, 0); }
+    to { transform: scale(1.2) translate3d(-2%, 2%, 0); }
   }
 
   /* ---------- Schermata d'ingresso ---------- */
@@ -259,7 +262,108 @@
 </head>
 <body>
 
-<div class="sfondo" aria-hidden="true"></div>
+<div class="sfondo" id="sfondo" aria-hidden="true"></div>
+<script>
+/* Sfondo liquido: la foto del cromo viene deformata da un rumore che scorre (WebGL).
+   Senza WebGL resta l'immagine con la lenta deriva CSS. */
+(() => {
+  const box = document.getElementById('sfondo');
+  const canvas = document.createElement('canvas');
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'low-power' });
+  if (!gl) return;
+
+  const vs = 'attribute vec2 p; varying vec2 v; void main(){ v = p * 0.5 + 0.5; gl_Position = vec4(p, 0.0, 1.0); }';
+  const fs = `
+    precision mediump float;
+    varying vec2 v;
+    uniform sampler2D tex;
+    uniform float t;
+    uniform vec2 scala;   // quanto ritagliare per fare "cover"
+    uniform float asp;
+    vec2 specchia(vec2 x) { return 1.0 - abs(mod(x, 2.0) - 1.0); }
+    void main() {
+      vec2 uv = (v - 0.5) * scala + 0.5;
+      vec2 q = vec2(uv.x * asp, uv.y);
+      // due passate di deformazione, una dentro l'altra: effetto liquido
+      vec2 w = vec2(
+        sin(q.y * 5.0 + t * 0.55) + sin(q.x * 3.0 - t * 0.40),
+        cos(q.x * 5.0 - t * 0.50) + cos(q.y * 3.5 + t * 0.35));
+      uv += 0.030 * w;
+      w = vec2(
+        sin(uv.y * 9.0 * 1.0 - t * 0.70 + w.x),
+        cos(uv.x * 8.0 + t * 0.60 + w.y));
+      uv += 0.012 * w;
+      uv.x += t * 0.004;
+      vec3 c = texture2D(tex, specchia(uv)).rgb;
+      // piccolo respiro di luce che segue la deformazione
+      c *= 0.92 + 0.12 * (w.x * w.y);
+      gl_FragColor = vec4(c, 1.0);
+    }`;
+  const shader = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const prog = gl.createProgram();
+  gl.attachShader(prog, shader(gl.VERTEX_SHADER, vs));
+  gl.attachShader(prog, shader(gl.FRAGMENT_SHADER, fs));
+  gl.linkProgram(prog);
+  if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) return;
+  gl.useProgram(prog);
+
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+  const loc = gl.getAttribLocation(prog, 'p');
+  gl.enableVertexAttribArray(loc);
+  gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+  const uT = gl.getUniformLocation(prog, 't');
+  const uScala = gl.getUniformLocation(prog, 'scala');
+  const uAsp = gl.getUniformLocation(prog, 'asp');
+  let imgAsp = 735 / 414, inCorso = false, t0 = performance.now();
+  const ridotto = matchMedia('(prefers-reduced-motion: reduce)');
+
+  function misura() {
+    const s = 0.75; // sfondo morbido: mezza risoluzione basta e risparmia batteria
+    canvas.width = Math.max(2, Math.round(innerWidth * s));
+    canvas.height = Math.max(2, Math.round(innerHeight * s));
+    gl.viewport(0, 0, canvas.width, canvas.height);
+    const a = canvas.width / canvas.height;
+    gl.uniform2f(uScala, a > imgAsp ? 1 : a / imgAsp, a > imgAsp ? imgAsp / a : 1);
+    gl.uniform1f(uAsp, a);
+  }
+  function disegna(now) {
+    gl.uniform1f(uT, (now - t0) / 1000);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  function ciclo(now) {
+    if (document.hidden || ridotto.matches) { inCorso = false; return; }
+    disegna(now);
+    requestAnimationFrame(ciclo);
+  }
+  function avvia() {
+    if (inCorso || document.hidden) return;
+    if (ridotto.matches) { disegna(t0 + 4000); return; }
+    inCorso = true; requestAnimationFrame(ciclo);
+  }
+
+  const img = new Image();
+  img.onload = () => {
+    imgAsp = img.naturalWidth / img.naturalHeight;
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, img);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    misura();
+    box.appendChild(canvas);
+    box.classList.add('gl');
+    avvia();
+    addEventListener('resize', () => { misura(); if (!inCorso) disegna(performance.now()); });
+    document.addEventListener('visibilitychange', avvia);
+    ridotto.addEventListener('change', avvia);
+  };
+  img.src = 'sfondo.jpg';
+})();
+</script>
 
 <div class="lingua" id="lingua">
   <button class="lingua-bottone" id="lingua-bottone" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="lingua-menu">
