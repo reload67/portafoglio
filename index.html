@@ -4,437 +4,422 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>portafoglio</title>
-<meta name="claude:search" content="Sito personale in italiano chiamato portafoglio: una home con il nome in grande, una pila di carte cliccabili che raccolgono i progetti come in un portafoglio, una sezione su chi sono e i contatti. Stile tipografico, blu cobalto su grigio freddo. Simile a un portfolio o a un biglietto da visita online.">
-<meta name="description" content="portafoglio, il sito personale: progetti, chi sono e contatti.">
+<meta name="claude:search" content="Pagina bio-link personale in italiano, stile guns.lol: schermata scura con scritta clicca per entrare, poi una scheda centrale in vetro con foto profilo, stato e attività Discord in tempo reale, bio che si scrive da sola, icone social e link ai progetti. Blu cobalto su notte, con la scritta portafoglio in trasparenza sullo sfondo.">
+<meta name="description" content="portafoglio: link, progetti e stato Discord.">
+<meta name="theme-color" content="#070A1C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Literata:ital,opsz,wght@0,7..72,400..600;1,7..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --carta: #ECEFF4;
-    --inchiostro: #131B36;
+    --notte: #070A1C;
     --cobalto: #2740F0;
-    --tessera: #FFFFFF;
-    --sole: #FFD84A;
     --cielo: #C9D4FF;
-    --tenue: #55607F;
-
-    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
-    --testo: "Literata", Georgia, "Times New Roman", serif;
-
-    --raggio: 22px;
-    --margine: clamp(1.25rem, 5vw, 4rem);
-    --colonna: 68rem;
+    --sole: #FFD84A;
+    --bianco: #F4F6FF;
+    --tenue: #9AA4C7;
+    --vetro: rgba(255, 255, 255, 0.06);
+    --filo: rgba(255, 255, 255, 0.14);
+    --font: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
   }
 
   *, *::before, *::after { box-sizing: border-box; }
 
-  html { scroll-behavior: smooth; }
+  html { background: var(--notte); }
 
   body {
     margin: 0;
-    background: var(--carta);
-    color: var(--inchiostro);
-    font-family: var(--testo);
-    font-size: 1.125rem;
-    line-height: 1.65;
+    min-height: 100svh;
+    color: var(--bianco);
+    font-family: var(--font);
+    font-size: 1.0625rem;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 
-  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--sole); outline-offset: 3px; border-radius: 12px; }
 
-  :focus-visible {
-    outline: 3px solid var(--cobalto);
-    outline-offset: 3px;
-    border-radius: 6px;
+  /* ---------- Sfondo ---------- */
+  .sfondo {
+    position: fixed; inset: 0; z-index: 0; overflow: hidden;
+    background:
+      radial-gradient(60vmax 60vmax at 15% 10%, rgba(39, 64, 240, 0.55), transparent 60%),
+      radial-gradient(50vmax 50vmax at 90% 85%, rgba(39, 64, 240, 0.35), transparent 60%),
+      radial-gradient(35vmax 35vmax at 70% 15%, rgba(201, 212, 255, 0.10), transparent 60%),
+      var(--notte);
+    animation: deriva 40s ease-in-out infinite alternate;
   }
-
-  .contenitore {
-    width: min(100% - 2 * var(--margine), var(--colonna));
-    margin-inline: auto;
+  @keyframes deriva {
+    from { transform: scale(1) translate3d(0, 0, 0); }
+    to { transform: scale(1.12) translate3d(-2%, 2%, 0); }
   }
-
-  /* ---------- Testata ---------- */
-  .testata {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 1.5rem;
-    padding-block: 1.5rem;
-    font-family: var(--display);
-    font-weight: 500;
-    font-size: 1rem;
-  }
-  .testata a { text-decoration: none; }
-  .testata nav { display: flex; gap: clamp(1rem, 3vw, 2rem); }
-  .testata nav a { padding-block: 0.25rem; border-bottom: 2px solid transparent; }
-  .testata nav a:hover { border-bottom-color: var(--cobalto); }
-
-  /* ---------- Apertura ---------- */
-  .apertura { padding-top: clamp(2rem, 8vh, 5rem); container-type: inline-size; }
-
-  .marchio {
-    margin: 0;
-    font-family: var(--display);
+  .sfondo-testo {
+    position: fixed; left: 50%; bottom: -0.12em; z-index: 0;
+    transform: translateX(-50%);
+    margin: 0; white-space: nowrap; pointer-events: none; user-select: none;
     font-weight: 800;
     font-variation-settings: "wdth" 80, "opsz" 96;
-    font-size: 26.5cqi;
-    line-height: 0.86;
-    letter-spacing: -0.02em;
-    color: var(--cobalto);
-    margin-left: -0.04em;
-  }
-
-  .presentazione {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 2rem clamp(2rem, 6vw, 5rem);
-    margin-top: clamp(2rem, 5vw, 3.5rem);
-    padding-bottom: clamp(3rem, 8vw, 6rem);
-  }
-  .presentazione p { margin: 0; max-width: 34rem; }
-  .presentazione .frase {
-    font-family: var(--display);
-    font-weight: 600;
-    font-size: clamp(1.4rem, 2.6vw, 2rem);
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-  }
-  .presentazione .nota { color: var(--tenue); }
-
-  /* ---------- Pila di carte ---------- */
-  .sezione-progetti { padding-bottom: clamp(4rem, 9vw, 7rem); }
-
-  .titolo-sezione {
-    font-family: var(--display);
-    font-weight: 700;
-    font-size: clamp(1.6rem, 3vw, 2.2rem);
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    margin: 0 0 1.25rem;
-  }
-
-  .pila { list-style: none; margin: 0; padding: 0; }
-
-  .carta {
-    --sovrapposizione: 1.5rem;
-    position: relative;
-    background: var(--colore);
-    color: var(--testo-carta, var(--inchiostro));
-    border-radius: var(--raggio) var(--raggio) 0 0;
-    box-shadow: 0 -10px 24px -14px rgba(19, 27, 54, 0.45);
-    padding-bottom: var(--sovrapposizione);
-  }
-  .carta + .carta { margin-top: calc(var(--sovrapposizione) * -1); }
-  .carta:nth-child(1) { z-index: 1; }
-  .carta:nth-child(2) { z-index: 2; }
-  .carta:nth-child(3) { z-index: 3; }
-  .carta:nth-child(4) { z-index: 4; }
-  .carta:nth-child(5) { z-index: 5; }
-  .carta:last-child { border-radius: var(--raggio); padding-bottom: 0; }
-
-  .carta[data-tinta="cobalto"] { --colore: var(--cobalto); --testo-carta: #fff; --tratto: rgba(255,255,255,.35); }
-  .carta[data-tinta="inchiostro"] { --colore: var(--inchiostro); --testo-carta: #fff; --tratto: rgba(255,255,255,.3); }
-  .carta[data-tinta="tessera"] { --colore: var(--tessera); --tratto: rgba(19,27,54,.25); }
-  .carta[data-tinta="sole"] { --colore: var(--sole); --tratto: rgba(19,27,54,.3); }
-  .carta[data-tinta="cielo"] { --colore: var(--cielo); --tratto: rgba(19,27,54,.3); }
-
-  .carta-testa {
-    all: unset;
-    box-sizing: border-box;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: baseline;
-    gap: 0.25rem 1.5rem;
-    width: 100%;
-    padding: 1.35rem clamp(1.25rem, 3vw, 2rem) 0.9rem;
-    cursor: pointer;
-    font-family: var(--display);
-  }
-  .carta-testa:focus-visible {
-    outline: 3px solid var(--sole);
-    outline-offset: -6px;
-    border-radius: var(--raggio);
-  }
-  .carta[data-tinta="sole"] .carta-testa:focus-visible,
-  .carta[data-tinta="cielo"] .carta-testa:focus-visible,
-  .carta[data-tinta="tessera"] .carta-testa:focus-visible { outline-color: var(--cobalto); }
-
-  .carta-nome {
-    font-weight: 700;
-    font-size: clamp(1.4rem, 3.4vw, 2.3rem);
-    letter-spacing: -0.025em;
-    line-height: 1.05;
-  }
-  .carta-meta {
-    font-weight: 500;
-    font-size: 0.95rem;
-    text-align: right;
-    opacity: 0.85;
-  }
-  .carta-testa:hover .carta-nome { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
-
-  .carta-corpo {
-    display: grid;
-    grid-template-rows: 0fr;
-    transition: grid-template-rows 0.35s ease;
-  }
-  .carta.aperta .carta-corpo { grid-template-rows: 1fr; }
-  .carta-corpo > div { overflow: hidden; min-height: 0; }
-
-  .carta-dettaglio {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 1.5rem clamp(1.5rem, 5vw, 4rem);
-    padding: 0.75rem clamp(1.25rem, 3vw, 2rem) 2rem;
-    border-top: 1px solid var(--tratto);
-    margin-inline: clamp(1.25rem, 3vw, 2rem);
-    padding-inline: 0;
-  }
-  .carta-dettaglio p { margin: 0; max-width: 38rem; }
-  .carta-dettaglio dl { margin: 0; display: grid; gap: 0.6rem; font-size: 1rem; }
-  .carta-dettaglio dt { font-family: var(--display); font-weight: 700; }
-  .carta-dettaglio dd { margin: 0; }
-  .carta-dettaglio .vai {
-    grid-column: 1 / -1;
-    justify-self: start;
-    font-family: var(--display);
-    font-weight: 700;
-    padding: 0.6rem 1.1rem;
-    border-radius: 999px;
-    background: var(--testo-carta, var(--inchiostro));
-    color: var(--colore);
-    text-decoration: none;
-  }
-  .carta-dettaglio .vai:hover { filter: brightness(1.15); }
-
-  /* Un solo momento animato: le carte entrano nel portafoglio una dopo l'altra */
-  .pila.pronta .carta { animation: entra 0.7s cubic-bezier(.2,.8,.2,1) both; }
-  .pila.pronta .carta:nth-child(1) { animation-delay: 0.00s; }
-  .pila.pronta .carta:nth-child(2) { animation-delay: 0.12s; }
-  .pila.pronta .carta:nth-child(3) { animation-delay: 0.24s; }
-  .pila.pronta .carta:nth-child(4) { animation-delay: 0.36s; }
-  @keyframes entra {
-    from { transform: translateY(70px); opacity: 0; }
-    to { transform: none; opacity: 1; }
-  }
-  .pila.nascosta .carta { opacity: 0; }
-
-  /* ---------- Chi sono ---------- */
-  .sezione-chi {
-    background: var(--inchiostro);
-    color: #fff;
-    padding-block: clamp(3.5rem, 8vw, 6.5rem);
-  }
-  .chi-griglia {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 2.5rem clamp(2rem, 6vw, 5rem);
-  }
-  .sezione-chi .titolo-sezione { color: var(--sole); }
-  .sezione-chi p { margin: 0 0 1.1rem; max-width: 36rem; }
-  .competenze { list-style: none; margin: 0; padding: 0; font-family: var(--display); }
-  .competenze li {
-    padding: 0.75rem 0;
-    border-bottom: 1px solid rgba(255,255,255,.25);
-    font-weight: 600;
-    font-size: 1.2rem;
-  }
-  .competenze li:first-child { border-top: 1px solid rgba(255,255,255,.25); }
-  .competenze span { display: block; font-weight: 400; font-size: 0.95rem; opacity: 0.7; }
-
-  /* ---------- Contatti ---------- */
-  .sezione-contatti { padding-block: clamp(4rem, 9vw, 7rem) clamp(2rem, 5vw, 3rem); }
-  .contatto-grande {
-    display: inline-block;
-    font-family: var(--display);
-    font-weight: 800;
-    font-variation-settings: "wdth" 80, "opsz" 96;
-    font-size: clamp(1.8rem, 7.5vw, 5.5rem);
-    letter-spacing: -0.035em;
+    font-size: 25vw;
     line-height: 1;
-    color: var(--cobalto);
-    text-decoration: none;
-    overflow-wrap: anywhere;
-  }
-  .contatto-grande:hover { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 10px; }
-  .altri-contatti {
-    display: flex; flex-wrap: wrap; gap: 0.5rem 2rem;
-    list-style: none; padding: 0; margin: 2rem 0 0;
-    font-family: var(--display); font-weight: 500;
-  }
-  .piede {
-    padding-block: 2.5rem 3rem;
-    color: var(--tenue);
-    font-size: 0.95rem;
+    letter-spacing: -0.02em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(201, 212, 255, 0.13);
   }
 
-  /* ---------- Schermi piccoli ---------- */
-  @media (max-width: 760px) {
-    .presentazione, .chi-griglia, .carta-dettaglio { grid-template-columns: minmax(0, 1fr); }
-    .carta-testa { grid-template-columns: minmax(0, 1fr); }
-    .carta-meta { text-align: left; }
+  /* ---------- Schermata d'ingresso ---------- */
+  .ingresso {
+    position: fixed; inset: 0; z-index: 10;
+    display: grid; place-items: center;
+    width: 100%; border: 0; padding: 0; cursor: pointer;
+    background: var(--notte);
+    color: var(--cielo);
+    font: inherit;
+    font-size: clamp(1.1rem, 3vw, 1.5rem);
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    transition: opacity 0.6s ease, visibility 0s linear 0.6s;
+  }
+  .ingresso span { animation: respira 2.4s ease-in-out infinite; }
+  @keyframes respira { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
+  .dentro .ingresso { opacity: 0; visibility: hidden; pointer-events: none; }
+
+  /* ---------- Scena e scheda ---------- */
+  .scena {
+    position: relative; z-index: 1;
+    min-height: 100svh;
+    display: grid; place-items: center;
+    padding: 2rem 1rem 4rem;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+  .dentro .scena {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.9s ease 0.25s, transform 0.9s cubic-bezier(.2,.8,.2,1) 0.25s;
+  }
+
+  .scheda {
+    width: min(100%, 28.5rem);
+    padding: 2.25rem 1.5rem 1.5rem;
+    background: var(--vetro);
+    border: 1px solid var(--filo);
+    border-radius: 30px;
+    -webkit-backdrop-filter: blur(22px) saturate(140%);
+    backdrop-filter: blur(22px) saturate(140%);
+    box-shadow: 0 0 0 1px rgba(39, 64, 240, 0.12), 0 30px 80px -30px rgba(39, 64, 240, 0.7);
+    text-align: center;
+    transition: transform 0.15s ease-out;
+    will-change: transform;
+  }
+
+  /* Profilo */
+  .foto { position: relative; width: 120px; height: 120px; margin: 0 auto 1.1rem; }
+  .foto-cerchio {
+    width: 100%; height: 100%; border-radius: 50%;
+    padding: 4px;
+    background: conic-gradient(from 200deg, var(--cobalto), var(--cielo), var(--sole), var(--cobalto));
+  }
+  .foto-cerchio > * {
+    width: 100%; height: 100%; border-radius: 50%; display: block;
+    object-fit: cover; border: 4px solid var(--notte);
+  }
+  .foto-iniziale {
+    display: grid; place-items: center;
+    background: #101a4d; color: var(--cielo);
+    font-weight: 800; font-size: 2.8rem;
+  }
+  .foto-cerchio img:not([hidden]) + .foto-iniziale { display: none; }
+
+  .pallino {
+    position: absolute; right: 4px; bottom: 4px;
+    width: 26px; height: 26px; border-radius: 50%;
+    background: #7C86A3;
+    border: 5px solid var(--notte);
+  }
+  [data-stato="online"] .pallino { background: #3DDC84; }
+  [data-stato="assente"] .pallino { background: #FFB020; }
+  [data-stato="occupato"] .pallino { background: #FF5A5F; }
+
+  .nome {
+    margin: 0;
+    font-weight: 800;
+    font-variation-settings: "wdth" 92, "opsz" 72;
+    font-size: clamp(2.1rem, 9vw, 2.8rem);
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    text-shadow: 0 0 28px rgba(110, 135, 255, 0.55);
+  }
+  .utente { margin: 0.2rem 0 0; color: var(--tenue); font-weight: 500; }
+
+  .bio {
+    margin: 1rem 0 0;
+    min-height: 1.6em;
+    font-weight: 500;
+    color: var(--cielo);
+  }
+  .bio-testo::after {
+    content: ""; display: inline-block;
+    width: 2px; height: 1.1em; margin-left: 3px; vertical-align: -0.2em;
+    background: var(--sole);
+    animation: lampeggia 1s steps(1) infinite;
+  }
+  @keyframes lampeggia { 50% { opacity: 0; } }
+
+  /* Discord */
+  .presenza {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem;
+    margin: 1.4rem 0 0; padding: 0.8rem 1rem;
+    background: rgba(7, 10, 28, 0.55);
+    border: 1px solid var(--filo);
+    border-radius: 18px;
+    text-align: left;
+  }
+  .presenza p { margin: 0; }
+  .presenza-stato { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.95rem; }
+  .presenza-stato .punto {
+    flex: none; width: 10px; height: 10px; border-radius: 50%; background: #7C86A3;
+  }
+  [data-stato="online"] .punto { background: #3DDC84; }
+  [data-stato="assente"] .punto { background: #FFB020; }
+  [data-stato="occupato"] .punto { background: #FF5A5F; }
+  .presenza-attivita { margin-top: 0.15rem !important; color: var(--tenue); font-size: 0.95rem; overflow-wrap: anywhere; }
+  .presenza-copertina { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+
+  /* Social */
+  .social { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin: 1.4rem 0 0; padding: 0; }
+  .social a {
+    display: grid; place-items: center;
+    width: 46px; height: 46px; border-radius: 50%;
+    color: var(--bianco);
+    border: 1px solid var(--filo);
+    background: var(--vetro);
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+  }
+  .social a:hover { transform: translateY(-3px); background: var(--cobalto); box-shadow: 0 10px 24px -8px rgba(39, 64, 240, 0.9); }
+  .social svg { width: 21px; height: 21px; fill: currentColor; }
+
+  /* Progetti */
+  .link-lista { list-style: none; display: grid; gap: 0.65rem; margin: 1.4rem 0 0; padding: 0; }
+  .link-lista a {
+    --barra: var(--cobalto);
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem;
+    padding: 0.9rem 1.1rem 0.9rem 1.3rem;
+    position: relative; overflow: hidden;
+    border: 1px solid var(--filo);
+    border-radius: 16px;
+    background: var(--vetro);
+    color: var(--bianco);
+    text-decoration: none; text-align: left;
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  .link-lista a::before {
+    content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--barra);
+  }
+  .link-lista li:nth-child(2) a { --barra: var(--sole); }
+  .link-lista li:nth-child(3) a { --barra: var(--cielo); }
+  .link-lista a:hover { transform: translateY(-2px); background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.3); }
+  .link-titolo { font-weight: 700; letter-spacing: -0.01em; }
+  .link-tipo { color: var(--tenue); font-size: 0.9rem; }
+
+  @media (max-width: 420px) {
+    .social { gap: 0.4rem; }
+    .social a { width: 42px; height: 42px; }
+    .scheda { padding-inline: 1.1rem; }
+  }
+
+  .scheda-piede { margin: 1.5rem 0 0; color: var(--tenue); font-size: 0.95rem; }
+  .scheda-piede a { color: var(--cielo); text-underline-offset: 4px; }
+
+  .nascosto-visivo {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    .pila.pronta .carta { animation: none; }
-    .pila.nascosta .carta { opacity: 1; }
-    .carta-corpo { transition: none; }
+    .sfondo { animation: none; }
+    .ingresso span { animation: none; opacity: 1; }
+    .dentro .scena, .ingresso { transition: none; }
+    .bio-testo::after { animation: none; }
+    .scheda { transition: none; }
+    .social a, .link-lista a { transition: none; }
   }
 </style>
 </head>
 <body>
 
-<div class="contenitore">
-  <header class="testata">
-    <a href="#inizio" aria-label="portafoglio, torna all'inizio">portafoglio</a>
-    <nav aria-label="Sezioni">
-      <a href="#progetti">Progetti</a>
-      <a href="#chi-sono">Chi sono</a>
-      <a href="#contatti">Contatti</a>
-    </nav>
-  </header>
-</div>
+<div class="sfondo" aria-hidden="true"></div>
+<p class="sfondo-testo" aria-hidden="true">portafoglio</p>
 
-<main id="inizio">
-  <section class="apertura contenitore" aria-labelledby="titolo-home">
-    <h1 class="marchio" id="titolo-home">portafoglio</h1>
-    <div class="presentazione">
-      <p class="frase">Ciao, sono Il Tuo Nome. Qui tengo i lavori di cui vado fiero, uno per carta.</p>
-      <p class="nota">Questa è una base: testi, colori e progetti sono segnaposto da sostituire con i tuoi.</p>
-    </div>
-  </section>
+<button class="ingresso" id="ingresso" type="button"><span>clicca per entrare</span></button>
 
-  <section class="sezione-progetti contenitore" id="progetti" aria-labelledby="titolo-progetti">
-    <h2 class="titolo-sezione" id="titolo-progetti">Progetti</h2>
-    <ol class="pila nascosta" id="pila">
-      <li class="carta aperta" data-tinta="cobalto">
-        <button class="carta-testa" aria-expanded="true" aria-controls="p1">
-          <span class="carta-nome">Titolo del primo progetto</span>
-          <span class="carta-meta">Sito web, 2026</span>
-        </button>
-        <div class="carta-corpo" id="p1" role="region" aria-label="Titolo del primo progetto">
-          <div>
-            <div class="carta-dettaglio">
-              <p>Racconta in due o tre frasi cosa hai costruito, per chi e perché. Cosa era il problema? Come l'hai risolto? Che risultato ha avuto?</p>
-              <dl>
-                <div><dt>Ruolo</dt><dd>Design e sviluppo</dd></div>
-                <div><dt>Strumenti</dt><dd>HTML, CSS, JavaScript</dd></div>
-              </dl>
-              <a class="vai" href="#">Vedi il progetto</a>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="carta" data-tinta="sole">
-        <button class="carta-testa" aria-expanded="false" aria-controls="p2">
-          <span class="carta-nome">Titolo del secondo progetto</span>
-          <span class="carta-meta">App, 2025</span>
-        </button>
-        <div class="carta-corpo" id="p2" role="region" aria-label="Titolo del secondo progetto">
-          <div>
-            <div class="carta-dettaglio">
-              <p>Un altro lavoro: descrivilo come lo spiegheresti a un amico che non fa il tuo mestiere.</p>
-              <dl>
-                <div><dt>Ruolo</dt><dd>Da definire</dd></div>
-                <div><dt>Strumenti</dt><dd>Da definire</dd></div>
-              </dl>
-              <a class="vai" href="#">Vedi il progetto</a>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="carta" data-tinta="tessera">
-        <button class="carta-testa" aria-expanded="false" aria-controls="p3">
-          <span class="carta-nome">Titolo del terzo progetto</span>
-          <span class="carta-meta">Grafica, 2025</span>
-        </button>
-        <div class="carta-corpo" id="p3" role="region" aria-label="Titolo del terzo progetto">
-          <div>
-            <div class="carta-dettaglio">
-              <p>Qui puoi mettere un esperimento, un lavoro per un cliente o un progetto personale.</p>
-              <dl>
-                <div><dt>Ruolo</dt><dd>Da definire</dd></div>
-                <div><dt>Strumenti</dt><dd>Da definire</dd></div>
-              </dl>
-              <a class="vai" href="#">Vedi il progetto</a>
-            </div>
-          </div>
-        </div>
-      </li>
-      <li class="carta" data-tinta="inchiostro">
-        <button class="carta-testa" aria-expanded="false" aria-controls="p4">
-          <span class="carta-nome">Titolo del quarto progetto</span>
-          <span class="carta-meta">Fotografia, 2024</span>
-        </button>
-        <div class="carta-corpo" id="p4" role="region" aria-label="Titolo del quarto progetto">
-          <div>
-            <div class="carta-dettaglio">
-              <p>Aggiungi o togli carte quando vuoi: ogni progetto è un blocco identico da duplicare.</p>
-              <dl>
-                <div><dt>Ruolo</dt><dd>Da definire</dd></div>
-                <div><dt>Strumenti</dt><dd>Da definire</dd></div>
-              </dl>
-              <a class="vai" href="#">Vedi il progetto</a>
-            </div>
-          </div>
-        </div>
-      </li>
-    </ol>
-  </section>
-
-  <section class="sezione-chi" id="chi-sono" aria-labelledby="titolo-chi">
-    <div class="contenitore chi-griglia">
-      <div>
-        <h2 class="titolo-sezione" id="titolo-chi">Chi sono</h2>
-        <p>Scrivi qui chi sei: cosa fai, da dove vieni, cosa ti interessa. Poche righe dirette funzionano meglio di un curriculum.</p>
-        <p>Un secondo paragrafo per dire cosa cerchi adesso: collaborazioni, un lavoro, o solo scambiare idee.</p>
+<main class="scena" id="scena">
+  <article class="scheda" id="scheda" data-stato="spento" aria-labelledby="nome">
+    <div class="foto">
+      <div class="foto-cerchio">
+        <img id="pf-img" alt="" width="112" height="112" hidden>
+        <span class="foto-iniziale" id="pf-iniziale" aria-hidden="true">T</span>
       </div>
-      <ul class="competenze" aria-label="Competenze">
-        <li>Prima competenza<span>Una riga per spiegarla</span></li>
-        <li>Seconda competenza<span>Una riga per spiegarla</span></li>
-        <li>Terza competenza<span>Una riga per spiegarla</span></li>
-      </ul>
+      <span class="pallino" aria-hidden="true"></span>
     </div>
-  </section>
 
-  <section class="sezione-contatti contenitore" id="contatti" aria-labelledby="titolo-contatti">
-    <h2 class="titolo-sezione" id="titolo-contatti">Scrivimi</h2>
-    <a class="contatto-grande" href="mailto:ciao@tuodominio.it">ciao@tuodominio.it</a>
-    <ul class="altri-contatti">
-      <li><a href="#">LinkedIn</a></li>
-      <li><a href="#">GitHub</a></li>
-      <li><a href="#">Instagram</a></li>
+    <h1 class="nome" id="nome">Il Tuo Nome</h1>
+    <p class="utente">@tuonome</p>
+
+    <p class="bio" id="bio">
+      <span class="nascosto-visivo">Designer e sviluppatore a Milano. Costruisco cose per il web.</span>
+      <span class="bio-testo" id="bio-testo" aria-hidden="true"></span>
+    </p>
+
+    <section class="presenza" id="presenza" aria-label="Stato su Discord">
+      <div aria-live="polite">
+        <p class="presenza-stato"><span class="punto" aria-hidden="true"></span><span id="pf-stato">Discord non ancora collegato</span></p>
+        <p class="presenza-attivita" id="pf-att" hidden></p>
+      </div>
+      <img class="presenza-copertina" id="pf-cover" alt="" width="44" height="44" hidden>
+    </section>
+
+    <ul class="social" aria-label="Social">
+      <li><a href="#" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></li>
+      <li><a href="#" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+      <li><a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a></li>
+      <li><a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></li>
+      <li><a href="#" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg></a></li>
+      <li><a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
     </ul>
-  </section>
+
+    <ul class="link-lista" aria-label="Progetti">
+      <li><a href="#"><span class="link-titolo">Titolo del primo progetto</span><span class="link-tipo">Sito web</span></a></li>
+      <li><a href="#"><span class="link-titolo">Titolo del secondo progetto</span><span class="link-tipo">App</span></a></li>
+      <li><a href="#"><span class="link-titolo">Titolo del terzo progetto</span><span class="link-tipo">Grafica</span></a></li>
+    </ul>
+
+    <p class="scheda-piede">Scrivimi a <a href="mailto:ciao@tuodominio.it">ciao@tuodominio.it</a></p>
+  </article>
 </main>
 
-<footer class="contenitore piede">
-  <small>© 2026 Il Tuo Nome. Fatto a mano.</small>
-</footer>
-
 <script>
-  // Apri e chiudi le carte
-  const carte = document.querySelectorAll('.carta');
-  carte.forEach((carta) => {
-    const bottone = carta.querySelector('.carta-testa');
-    bottone.addEventListener('click', () => {
-      const aperta = carta.classList.toggle('aperta');
-      bottone.setAttribute('aria-expanded', String(aperta));
-    });
+  const el = (id) => document.getElementById(id);
+  const corpo = document.body;
+  const ridotto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // ---------- Contenuti da personalizzare ----------
+  const FRASI = [
+    'Designer e sviluppatore',
+    'Milano, Italia',
+    'Costruisco cose per il web'
+  ];
+
+  // ---------- Ingresso ----------
+  const ingresso = el('ingresso');
+  ingresso.focus();
+  ingresso.addEventListener('click', () => {
+    corpo.classList.add('dentro');
+    avviaBio();
   });
 
-  // Le carte entrano nel portafoglio quando la pila compare sullo schermo
-  const pila = document.getElementById('pila');
-  const mostra = () => { pila.classList.remove('nascosta'); pila.classList.add('pronta'); };
-  if ('IntersectionObserver' in window) {
-    const osservatore = new IntersectionObserver((voci) => {
-      if (voci.some((v) => v.isIntersecting)) { mostra(); osservatore.disconnect(); }
-    }, { threshold: 0.15 });
-    osservatore.observe(pila);
-  } else {
-    mostra();
+  // ---------- Bio che si scrive da sola ----------
+  function avviaBio() {
+    const nodo = el('bio-testo');
+    if (ridotto) { nodo.textContent = FRASI[0]; return; }
+    let i = 0, j = 0, cancella = false;
+    const passo = () => {
+      const f = FRASI[i];
+      j += cancella ? -1 : 1;
+      nodo.textContent = f.slice(0, j);
+      let attesa = cancella ? 32 : 70;
+      if (!cancella && j === f.length) { cancella = true; attesa = 1700; }
+      else if (cancella && j === 0) { cancella = false; i = (i + 1) % FRASI.length; attesa = 350; }
+      setTimeout(passo, attesa);
+    };
+    setTimeout(passo, 900);
+  }
+
+  // ---------- Scheda che segue il mouse ----------
+  const scheda = el('scheda');
+  if (!ridotto) {
+    scheda.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      const r = scheda.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      scheda.style.transform = 'perspective(900px) rotateY(' + (x * 9) + 'deg) rotateX(' + (-y * 9) + 'deg)';
+    });
+    scheda.addEventListener('pointerleave', () => { scheda.style.transform = ''; });
+  }
+
+  // ---------- Discord: foto, stato e attività in tempo reale (API pubblica Lanyard) ----------
+  // 1. Entra nel server Discord di Lanyard (discord.gg/lanyard) con il tuo account.
+  // 2. Scrivi qui sotto il tuo ID utente Discord (Impostazioni > Avanzate > Modalità sviluppatore,
+  //    poi tasto destro sul tuo profilo > Copia ID utente).
+  const DISCORD_ID = '';
+
+  const etichette = { online: 'Online', idle: 'Assente', dnd: 'Non disturbare', offline: 'Offline' };
+  const classi = { online: 'online', idle: 'assente', dnd: 'occupato', offline: 'spento' };
+  const verbi = { 0: 'Gioca a', 1: 'In diretta su', 3: 'Guarda', 5: 'In gara su' };
+
+  function testo(nodo, valore) {
+    nodo.hidden = !valore;
+    nodo.textContent = valore || '';
+  }
+
+  function mostra(d) {
+    const u = d.discord_user;
+    const nome = u.global_name || u.username;
+    el('nome').textContent = nome;
+    document.querySelector('.utente').textContent = '@' + u.username;
+    el('pf-iniziale').textContent = nome.charAt(0).toUpperCase();
+    if (u.avatar) {
+      const ext = u.avatar.startsWith('a_') ? 'gif' : 'png';
+      const img = el('pf-img');
+      img.src = 'https://cdn.discordapp.com/avatars/' + u.id + '/' + u.avatar + '.' + ext + '?size=256';
+      img.alt = 'Foto profilo di ' + nome;
+      img.hidden = false;
+    }
+
+    scheda.dataset.stato = classi[d.discord_status] || 'spento';
+    const attivita = d.activities || [];
+    const personalizzato = attivita.find((a) => a.type === 4);
+    let stato = etichette[d.discord_status] || 'Offline';
+    if (personalizzato && personalizzato.state) {
+      stato += ': ' + (personalizzato.emoji && personalizzato.emoji.name ? personalizzato.emoji.name + ' ' : '') + personalizzato.state;
+    }
+    el('pf-stato').textContent = stato;
+
+    let riga = '', copertina = '';
+    if (d.listening_to_spotify && d.spotify) {
+      riga = 'Ascolta ' + d.spotify.song + ' di ' + d.spotify.artist;
+      copertina = d.spotify.album_art_url;
+    } else {
+      const a = attivita.find((x) => x.type !== 4);
+      if (a) {
+        riga = (a.type === 2 ? 'Ascolta' : (verbi[a.type] || 'Attivo su')) + ' ' + a.name;
+        if (a.details) riga += ', ' + a.details;
+      }
+    }
+    testo(el('pf-att'), riga);
+    const cover = el('pf-cover');
+    cover.hidden = !copertina;
+    if (copertina) cover.src = copertina;
+  }
+
+  async function aggiornaDiscord() {
+    try {
+      const r = await fetch('https://api.lanyard.rest/v1/users/' + DISCORD_ID);
+      const json = await r.json();
+      if (!json.success) throw new Error('lanyard');
+      mostra(json.data);
+    } catch (e) {
+      scheda.dataset.stato = 'spento';
+      el('pf-stato').textContent = 'Stato Discord non disponibile';
+      testo(el('pf-att'), '');
+    }
+  }
+
+  if (DISCORD_ID) {
+    aggiornaDiscord();
+    setInterval(aggiornaDiscord, 30000);
   }
 </script>
 </body>
