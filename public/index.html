@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -373,7 +373,7 @@
   <ul class="lingua-menu" id="lingua-menu" hidden></ul>
 </div>
 
-<button class="ingresso" id="ingresso" type="button"><span data-i18n="entra">clicca per entrare</span></button>
+<button class="ingresso" id="ingresso" type="button"><span data-i18n="entra">click to enter</span></button>
 
 <main class="scena" id="scena">
   <article class="scheda" id="scheda" data-stato="spento" aria-labelledby="nome">
@@ -427,29 +427,29 @@
   // ---------- Lingue e testi (modifica qui le frasi della bio) ----------
   const LINGUE = {
     it: { nome: 'Italiano', ytapri: 'Apri su YouTube', prec: 'Brano precedente', play: 'Riproduci', pausa: 'Pausa', succ: 'Brano successivo', vol: 'Volume', muto: 'Disattiva audio', riatt: 'Riattiva audio', audio: 'Musica', prog: 'Posizione nel brano', entra: 'clicca per entrare', foto: 'Foto profilo di reload: statua di un angelo in controluce', social: 'Social', lingua: 'Lingua',
-          frasi: ['Designer e sviluppatore'] },
+          frasi: ['Designer e sviluppatore', 'So programmare in C, C++, Python, JavaScript, TypeScript, Java, C# e SQL'] },
     en: { nome: 'English', ytapri: 'Open on YouTube', prec: 'Previous track', play: 'Play', pausa: 'Pause', succ: 'Next track', vol: 'Volume', muto: 'Mute', riatt: 'Unmute', audio: 'Music', prog: 'Position in track', entra: 'click to enter', foto: 'Profile photo of reload: silhouette of an angel statue against the sky', social: 'Social links', lingua: 'Language',
-          frasi: ['Designer and developer'] },
+          frasi: ['Designer and developer', 'I can code in C, C++, Python, JavaScript, TypeScript, Java, C# and SQL'] },
     es: { nome: 'Español', ytapri: 'Abrir en YouTube', prec: 'Pista anterior', play: 'Reproducir', pausa: 'Pausa', succ: 'Pista siguiente', vol: 'Volumen', muto: 'Silenciar', riatt: 'Activar sonido', audio: 'Música', prog: 'Posición en la pista', entra: 'haz clic para entrar', foto: 'Foto de perfil de reload: silueta de una estatua de ángel a contraluz', social: 'Redes sociales', lingua: 'Idioma',
-          frasi: ['Diseñador y desarrollador'] },
+          frasi: ['Diseñador y desarrollador', 'Sé programar en C, C++, Python, JavaScript, TypeScript, Java, C# y SQL'] },
     fr: { nome: 'Français', ytapri: 'Ouvrir sur YouTube', prec: 'Titre précédent', play: 'Lecture', pausa: 'Pause', succ: 'Titre suivant', vol: 'Volume', muto: 'Couper le son', riatt: 'Réactiver le son', audio: 'Musique', prog: 'Position dans le titre', entra: 'cliquez pour entrer', foto: 'Photo de profil de reload : statue d’ange en contre-jour', social: 'Réseaux sociaux', lingua: 'Langue',
-          frasi: ['Designer et développeur'] },
+          frasi: ['Designer et développeur', 'Je programme en C, C++, Python, JavaScript, TypeScript, Java, C# et SQL'] },
     de: { nome: 'Deutsch', ytapri: 'Auf YouTube öffnen', prec: 'Vorheriger Titel', play: 'Wiedergabe', pausa: 'Pause', succ: 'Nächster Titel', vol: 'Lautstärke', muto: 'Stummschalten', riatt: 'Ton einschalten', audio: 'Musik', prog: 'Position im Titel', entra: 'zum Eintreten klicken', foto: 'Profilbild von reload: Engelsstatue im Gegenlicht', social: 'Soziale Netzwerke', lingua: 'Sprache',
-          frasi: ['Designer und Entwickler'] },
+          frasi: ['Designer und Entwickler', 'Ich programmiere in C, C++, Python, JavaScript, TypeScript, Java, C# und SQL'] },
     pt: { nome: 'Português', ytapri: 'Abrir no YouTube', prec: 'Faixa anterior', play: 'Reproduzir', pausa: 'Pausar', succ: 'Próxima faixa', vol: 'Volume', muto: 'Silenciar', riatt: 'Ativar som', audio: 'Música', prog: 'Posição na faixa', entra: 'clique para entrar', foto: 'Foto de perfil de reload: estátua de anjo em contraluz', social: 'Redes sociais', lingua: 'Idioma',
-          frasi: ['Designer e desenvolvedor'] },
+          frasi: ['Designer e desenvolvedor', 'Sei programar em C, C++, Python, JavaScript, TypeScript, Java, C# e SQL'] },
     ja: { nome: '日本語', ytapri: 'YouTubeで開く', prec: '前の曲', play: '再生', pausa: '一時停止', succ: '次の曲', vol: '音量', muto: 'ミュート', riatt: 'ミュート解除', audio: '音楽', prog: '再生位置', entra: 'クリックして入る', foto: 'reloadのプロフィール写真：逆光の天使像', social: 'ソーシャルリンク', lingua: '言語',
-          frasi: ['デザイナー兼開発者'] },
+          frasi: ['デザイナー兼開発者', 'C、C++、Python、JavaScript、TypeScript、Java、C#、SQL でプログラミングできます'] },
     zh: { nome: '中文', ytapri: '在 YouTube 上打开', prec: '上一首', play: '播放', pausa: '暂停', succ: '下一首', vol: '音量', muto: '静音', riatt: '取消静音', audio: '音乐', prog: '播放进度', entra: '点击进入', foto: 'reload 的头像：逆光下的天使雕像', social: '社交链接', lingua: '语言',
-          frasi: ['设计师兼开发者'] },
+          frasi: ['设计师兼开发者', '我会用 C、C++、Python、JavaScript、TypeScript、Java、C# 和 SQL 编程'] },
     ko: { nome: '한국어', ytapri: 'YouTube에서 열기', prec: '이전 곡', play: '재생', pausa: '일시정지', succ: '다음 곡', vol: '음량', muto: '음소거', riatt: '음소거 해제', audio: '음악', prog: '재생 위치', entra: '클릭하여 입장', foto: 'reload 프로필 사진: 역광 속 천사 조각상', social: '소셜 링크', lingua: '언어',
-          frasi: ['디자이너 겸 개발자'] },
+          frasi: ['디자이너 겸 개발자', 'C, C++, Python, JavaScript, TypeScript, Java, C#, SQL로 프로그래밍할 수 있어요'] },
     fa: { nome: 'فارسی', ytapri: 'باز کردن در یوتیوب', prec: 'آهنگ قبلی', play: 'پخش', pausa: 'توقف', succ: 'آهنگ بعدی', vol: 'صدا', muto: 'بی‌صدا', riatt: 'فعال‌سازی صدا', audio: 'موسیقی', prog: 'موقعیت آهنگ', dir: 'rtl', entra: 'برای ورود کلیک کنید', foto: 'تصویر پروفایل reload: مجسمهٔ فرشته در برابر آسمان', social: 'شبکه‌های اجتماعی', lingua: 'زبان',
-          frasi: ['طراح و توسعه‌دهنده'] },
+          frasi: ['طراح و توسعه‌دهنده', 'با C، C++، Python، JavaScript، TypeScript، Java، C# و SQL برنامه‌نویسی می‌کنم'] },
     ar: { nome: 'العربية', ytapri: 'فتح على يوتيوب', prec: 'المقطع السابق', play: 'تشغيل', pausa: 'إيقاف مؤقت', succ: 'المقطع التالي', vol: 'مستوى الصوت', muto: 'كتم الصوت', riatt: 'إلغاء الكتم', audio: 'الموسيقى', prog: 'موضع التشغيل', dir: 'rtl', entra: 'انقر للدخول', foto: 'صورة reload الشخصية: تمثال ملاك في ضوء خلفي', social: 'روابط التواصل الاجتماعي', lingua: 'اللغة',
-          frasi: ['مصمم ومطور'] }
+          frasi: ['مصمم ومطور', 'أستطيع البرمجة بلغات C وC++ وPython وJavaScript وTypeScript وJava وC# وSQL'] }
   };
-  const PREDEFINITA = 'it';
+  const PREDEFINITA = 'en';
   let lingua = PREDEFINITA;
   try {
     const salvata = localStorage.getItem('lingua');
