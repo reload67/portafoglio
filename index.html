@@ -107,18 +107,17 @@
   .foto { position: relative; width: 120px; height: 120px; margin: 0 auto 1.1rem; }
   .foto-cerchio {
     width: 100%; height: 100%; border-radius: 50%;
-    padding: 4px;
-    background: conic-gradient(from 200deg, var(--cobalto), var(--cielo), var(--sole), var(--cobalto));
   }
   .foto-cerchio > * {
     width: 100%; height: 100%; border-radius: 50%; display: block;
-    object-fit: cover; border: 4px solid var(--notte);
+    object-fit: cover;
   }
   .foto-iniziale {
     display: grid; place-items: center;
     background: #101a4d; color: var(--cielo);
     font-weight: 800; font-size: 2.8rem;
   }
+  .foto-cerchio img[hidden] { display: none; }
   .foto-cerchio img:not([hidden]) + .foto-iniziale { display: none; }
 
   .pallino {
@@ -138,9 +137,7 @@
     font-size: clamp(2.1rem, 9vw, 2.8rem);
     line-height: 1.05;
     letter-spacing: -0.015em;
-    text-shadow: 0 0 28px rgba(110, 135, 255, 0.55);
   }
-  .utente { margin: 0.2rem 0 0; color: var(--tenue); font-weight: 500; }
 
   .bio {
     margin: 1rem 0 0;
@@ -246,13 +243,12 @@
     <div class="foto">
       <div class="foto-cerchio">
         <img id="pf-img" alt="" width="112" height="112" hidden>
-        <span class="foto-iniziale" id="pf-iniziale" aria-hidden="true">T</span>
+        <span class="foto-iniziale" id="pf-iniziale" aria-hidden="true">G</span>
       </div>
       <span class="pallino" aria-hidden="true"></span>
     </div>
 
-    <h1 class="nome" id="nome">Il Tuo Nome</h1>
-    <p class="utente">@tuonome</p>
+    <h1 class="nome" id="nome">ghost_dev89</h1>
 
     <p class="bio" id="bio">
       <span class="nascosto-visivo">Designer e sviluppatore a Milano. Costruisco cose per il web.</span>
@@ -355,7 +351,6 @@
     const u = d.discord_user;
     const nome = u.global_name || u.username;
     el('nome').textContent = nome;
-    document.querySelector('.utente').textContent = '@' + u.username;
     el('pf-iniziale').textContent = nome.charAt(0).toUpperCase();
     if (u.avatar) {
       const ext = u.avatar.startsWith('a_') ? 'gif' : 'png';
