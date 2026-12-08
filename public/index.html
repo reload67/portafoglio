@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>portafoglio</title>
-<meta name="claude:search" content="Pagina bio-link personale in italiano, stile guns.lol: schermata scura con scritta clicca per entrare, poi una scheda centrale in vetro con foto profilo, stato e attività Discord in tempo reale, bio che si scrive da sola, icone social e link ai progetti. Blu cobalto su notte.">
-<meta name="description" content="portafoglio: link, progetti e stato Discord.">
+<title>reload</title>
+<meta name="claude:search" content="Pagina bio-link personale in italiano, stile guns.lol: schermata scura con scritta clicca per entrare, poi una scheda centrale in vetro con foto profilo di una statua d'angelo, nome reload, bio che si scrive da sola, icone social e link ai progetti. Blu cobalto su notte.">
+<meta name="description" content="reload: link e progetti.">
 <meta name="theme-color" content="#070A1C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Syne:wght@800&display=swap" rel="stylesheet">
 <style>
   :root {
     --notte: #070A1C;
@@ -105,38 +105,16 @@
 
   /* Profilo */
   .foto { position: relative; width: 120px; height: 120px; margin: 0 auto 1.1rem; }
-  .foto-cerchio {
-    width: 100%; height: 100%; border-radius: 50%;
-  }
-  .foto-cerchio > * {
-    width: 100%; height: 100%; border-radius: 50%; display: block;
-    object-fit: cover;
-  }
-  .foto-iniziale {
-    display: grid; place-items: center;
-    background: #101a4d; color: var(--cielo);
-    font-weight: 800; font-size: 2.8rem;
-  }
-  .foto-cerchio img[hidden] { display: none; }
-  .foto-cerchio img:not([hidden]) + .foto-iniziale { display: none; }
-
-  .pallino {
-    position: absolute; right: 4px; bottom: 4px;
-    width: 26px; height: 26px; border-radius: 50%;
-    background: #7C86A3;
-    border: 5px solid var(--notte);
-  }
-  [data-stato="online"] .pallino { background: #3DDC84; }
-  [data-stato="assente"] .pallino { background: #FFB020; }
-  [data-stato="occupato"] .pallino { background: #FF5A5F; }
+  .foto-cerchio { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
+  .foto-cerchio img { width: 100%; height: 100%; display: block; object-fit: cover; }
 
   .nome {
     margin: 0;
+    font-family: "Syne", var(--font);
     font-weight: 800;
-    font-variation-settings: "wdth" 92, "opsz" 72;
-    font-size: clamp(2.1rem, 9vw, 2.8rem);
+    font-size: clamp(2.2rem, 10vw, 3rem);
     line-height: 1.05;
-    letter-spacing: -0.015em;
+    letter-spacing: -0.02em;
   }
 
   .bio {
@@ -152,26 +130,6 @@
     animation: lampeggia 1s steps(1) infinite;
   }
   @keyframes lampeggia { 50% { opacity: 0; } }
-
-  /* Discord */
-  .presenza {
-    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 0.75rem;
-    margin: 1.4rem 0 0; padding: 0.8rem 1rem;
-    background: rgba(7, 10, 28, 0.55);
-    border: 1px solid var(--filo);
-    border-radius: 18px;
-    text-align: left;
-  }
-  .presenza p { margin: 0; }
-  .presenza-stato { display: flex; align-items: center; gap: 0.5rem; font-weight: 600; font-size: 0.95rem; }
-  .presenza-stato .punto {
-    flex: none; width: 10px; height: 10px; border-radius: 50%; background: #7C86A3;
-  }
-  [data-stato="online"] .punto { background: #3DDC84; }
-  [data-stato="assente"] .punto { background: #FFB020; }
-  [data-stato="occupato"] .punto { background: #FF5A5F; }
-  .presenza-attivita { margin-top: 0.15rem !important; color: var(--tenue); font-size: 0.95rem; overflow-wrap: anywhere; }
-  .presenza-copertina { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
 
   /* Social */
   .social { list-style: none; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.6rem; margin: 1.4rem 0 0; padding: 0; }
@@ -242,26 +200,16 @@
   <article class="scheda" id="scheda" data-stato="spento" aria-labelledby="nome">
     <div class="foto">
       <div class="foto-cerchio">
-        <img id="pf-img" alt="" width="112" height="112" hidden>
-        <span class="foto-iniziale" id="pf-iniziale" aria-hidden="true">G</span>
+        <img src="profilo.jpg" alt="Foto profilo di reload: statua di un angelo in controluce" width="120" height="120">
       </div>
-      <span class="pallino" aria-hidden="true"></span>
     </div>
 
-    <h1 class="nome" id="nome">ghost_dev89</h1>
+    <h1 class="nome" id="nome">reload</h1>
 
     <p class="bio" id="bio">
       <span class="nascosto-visivo">Designer e sviluppatore a Milano. Costruisco cose per il web.</span>
       <span class="bio-testo" id="bio-testo" aria-hidden="true"></span>
     </p>
-
-    <section class="presenza" id="presenza" aria-label="Stato su Discord">
-      <div aria-live="polite">
-        <p class="presenza-stato"><span class="punto" aria-hidden="true"></span><span id="pf-stato">Discord in collegamento</span></p>
-        <p class="presenza-attivita" id="pf-att" hidden></p>
-      </div>
-      <img class="presenza-copertina" id="pf-cover" alt="" width="44" height="44" hidden>
-    </section>
 
     <ul class="social" aria-label="Social">
       <li><a href="#" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></li>
@@ -331,73 +279,6 @@
     });
     scheda.addEventListener('pointerleave', () => { scheda.style.transform = ''; });
   }
-
-  // ---------- Discord: foto, stato e attività in tempo reale ----------
-  // I dati arrivano dalla funzione /api/discord, che usa il bot Discord del sito.
-
-  const etichette = { online: 'Online', idle: 'Assente', dnd: 'Non disturbare', offline: 'Offline' };
-  const classi = { online: 'online', idle: 'assente', dnd: 'occupato', offline: 'spento' };
-  const verbi = { 0: 'Gioca a', 1: 'In diretta su', 3: 'Guarda', 5: 'In gara su' };
-
-  function testo(nodo, valore) {
-    nodo.hidden = !valore;
-    nodo.textContent = valore || '';
-  }
-
-  function mostra(d) {
-    const u = d.discord_user;
-    const nome = u.global_name || u.username;
-    el('nome').textContent = nome;
-    el('pf-iniziale').textContent = nome.charAt(0).toUpperCase();
-    if (u.avatar) {
-      const ext = u.avatar.startsWith('a_') ? 'gif' : 'png';
-      const img = el('pf-img');
-      img.src = 'https://cdn.discordapp.com/avatars/' + u.id + '/' + u.avatar + '.' + ext + '?size=256';
-      img.alt = 'Foto profilo di ' + nome;
-      img.hidden = false;
-    }
-
-    scheda.dataset.stato = classi[d.discord_status] || 'spento';
-    const attivita = d.activities || [];
-    const personalizzato = attivita.find((a) => a.type === 4);
-    let stato = etichette[d.discord_status] || 'Offline';
-    if (personalizzato && personalizzato.state) {
-      stato += ': ' + (personalizzato.emoji && personalizzato.emoji.name ? personalizzato.emoji.name + ' ' : '') + personalizzato.state;
-    }
-    el('pf-stato').textContent = stato;
-
-    let riga = '', copertina = '';
-    if (d.listening_to_spotify && d.spotify) {
-      riga = 'Ascolta ' + d.spotify.song + ' di ' + d.spotify.artist;
-      copertina = d.spotify.album_art_url;
-    } else {
-      const a = attivita.find((x) => x.type !== 4);
-      if (a) {
-        riga = (a.type === 2 ? 'Ascolta' : (verbi[a.type] || 'Attivo su')) + ' ' + a.name;
-        if (a.details) riga += ', ' + a.details;
-      }
-    }
-    testo(el('pf-att'), riga);
-    const cover = el('pf-cover');
-    cover.hidden = !copertina;
-    if (copertina) cover.src = copertina;
-  }
-
-  async function aggiornaDiscord() {
-    try {
-      const r = await fetch('/api/discord');
-      const json = await r.json();
-      if (!json.success) throw new Error(json.error || 'discord');
-      mostra(json.data);
-    } catch (e) {
-      scheda.dataset.stato = 'spento';
-      el('pf-stato').textContent = 'Stato Discord non disponibile';
-      testo(el('pf-att'), '');
-    }
-  }
-
-  aggiornaDiscord();
-  setInterval(aggiornaDiscord, 60000);
 </script>
 </body>
 </html>
