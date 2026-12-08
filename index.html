@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>portafoglio</title>
-<meta name="claude:search" content="Pagina bio-link personale in italiano, stile guns.lol: schermata scura con scritta clicca per entrare, poi una scheda centrale in vetro con foto profilo, stato e attività Discord in tempo reale, bio che si scrive da sola, icone social e link ai progetti. Blu cobalto su notte, con la scritta portafoglio in trasparenza sullo sfondo.">
+<meta name="claude:search" content="Pagina bio-link personale in italiano, stile guns.lol: schermata scura con scritta clicca per entrare, poi una scheda centrale in vetro con foto profilo, stato e attività Discord in tempo reale, bio che si scrive da sola, icone social e link ai progetti. Blu cobalto su notte.">
 <meta name="description" content="portafoglio: link, progetti e stato Discord.">
 <meta name="theme-color" content="#070A1C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,18 +53,6 @@
   @keyframes deriva {
     from { transform: scale(1) translate3d(0, 0, 0); }
     to { transform: scale(1.12) translate3d(-2%, 2%, 0); }
-  }
-  .sfondo-testo {
-    position: fixed; left: 50%; bottom: -0.12em; z-index: 0;
-    transform: translateX(-50%);
-    margin: 0; white-space: nowrap; pointer-events: none; user-select: none;
-    font-weight: 800;
-    font-variation-settings: "wdth" 80, "opsz" 96;
-    font-size: 25vw;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(201, 212, 255, 0.13);
   }
 
   /* ---------- Schermata d'ingresso ---------- */
@@ -250,7 +238,6 @@
 <body>
 
 <div class="sfondo" aria-hidden="true"></div>
-<p class="sfondo-testo" aria-hidden="true">portafoglio</p>
 
 <button class="ingresso" id="ingresso" type="button"><span>clicca per entrare</span></button>
 
