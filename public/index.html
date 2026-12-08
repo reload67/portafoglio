@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#070A1C">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Syne:wght@800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Syne:wght@800&family=Noto+Sans+Arabic:wght@500;700&family=Noto+Sans+JP:wght@500;700&family=Noto+Sans+SC:wght@500;700&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root {
     --notte: #070A1C;
@@ -20,8 +20,12 @@
     --tenue: #9AA4C7;
     --vetro: rgba(255, 255, 255, 0.06);
     --filo: rgba(255, 255, 255, 0.14);
-    --font: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --font: "Bricolage Grotesque", "Noto Sans Arabic", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif;
   }
+  :lang(zh) { --font: "Bricolage Grotesque", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif; }
+  :lang(ko) { --font: "Bricolage Grotesque", "Noto Sans KR", "Helvetica Neue", Arial, sans-serif; }
+  :lang(ja) { --font: "Bricolage Grotesque", "Noto Sans JP", "Helvetica Neue", Arial, sans-serif; }
+  :lang(ar), :lang(fa) { --font: "Bricolage Grotesque", "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif; }
 
   *, *::before, *::after { box-sizing: border-box; }
 
@@ -164,7 +168,8 @@
   .lingua-bottone svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; }
   .lingua-menu {
     position: absolute; right: 0; top: calc(100% + 0.5rem);
-    min-width: 11rem; margin: 0; padding: 0.4rem; list-style: none;
+    min-width: 11rem; max-height: calc(100svh - 5rem); overflow-y: auto;
+    margin: 0; padding: 0.4rem; list-style: none;
     background: rgba(10, 14, 38, 0.94);
     border: 1px solid var(--filo);
     border-radius: 18px;
@@ -175,7 +180,7 @@
   .lingua-menu button {
     display: flex; justify-content: space-between; align-items: center; gap: 1rem;
     width: 100%; padding: 0.6rem 0.8rem;
-    font: inherit; font-size: 1rem; font-weight: 500; text-align: left;
+    font: inherit; font-size: 1rem; font-weight: 500; text-align: start;
     color: var(--bianco); background: none; border: 0; border-radius: 12px; cursor: pointer;
   }
   .lingua-menu button:hover, .lingua-menu button:focus-visible { background: rgba(255, 255, 255, 0.1); }
@@ -263,7 +268,15 @@
     pt: { nome: 'Português', entra: 'clique para entrar', foto: 'Foto de perfil de reload: estátua de anjo em contraluz', social: 'Redes sociais', lingua: 'Idioma',
           frasi: ['Designer e desenvolvedor', 'Milão, Itália', 'Construo coisas para a web'] },
     ja: { nome: '日本語', entra: 'クリックして入る', foto: 'reloadのプロフィール写真：逆光の天使像', social: 'ソーシャルリンク', lingua: '言語',
-          frasi: ['デザイナー兼開発者', 'イタリア、ミラノ', 'ウェブのものづくりをしています'] }
+          frasi: ['デザイナー兼開発者', 'イタリア、ミラノ', 'ウェブのものづくりをしています'] },
+    zh: { nome: '中文', entra: '点击进入', foto: 'reload 的头像：逆光下的天使雕像', social: '社交链接', lingua: '语言',
+          frasi: ['设计师兼开发者', '意大利，米兰', '我为网络打造各种作品'] },
+    ko: { nome: '한국어', entra: '클릭하여 입장', foto: 'reload 프로필 사진: 역광 속 천사 조각상', social: '소셜 링크', lingua: '언어',
+          frasi: ['디자이너 겸 개발자', '이탈리아 밀라노', '웹을 위한 것들을 만듭니다'] },
+    fa: { nome: 'فارسی', dir: 'rtl', entra: 'برای ورود کلیک کنید', foto: 'تصویر پروفایل reload: مجسمهٔ فرشته در برابر آسمان', social: 'شبکه‌های اجتماعی', lingua: 'زبان',
+          frasi: ['طراح و توسعه‌دهنده', 'میلان، ایتالیا', 'برای وب چیز می‌سازم'] },
+    ar: { nome: 'العربية', dir: 'rtl', entra: 'انقر للدخول', foto: 'صورة reload الشخصية: تمثال ملاك في ضوء خلفي', social: 'روابط التواصل الاجتماعي', lingua: 'اللغة',
+          frasi: ['مصمم ومطور', 'ميلانو، إيطاليا', 'أبني أشياء للويب'] }
   };
   const PREDEFINITA = 'it';
   let lingua = PREDEFINITA;
@@ -301,6 +314,7 @@
     lingua = codice;
     const t = LINGUE[codice];
     document.documentElement.lang = codice;
+    document.documentElement.dir = t.dir || 'ltr';
     document.querySelectorAll('[data-i18n]').forEach((n) => { n.textContent = t[n.dataset.i18n]; });
     document.querySelectorAll('[data-i18n-alt]').forEach((n) => { n.alt = t[n.dataset.i18nAlt]; });
     document.querySelectorAll('[data-i18n-aria]').forEach((n) => { n.setAttribute('aria-label', t[n.dataset.i18nAria]); });
@@ -323,6 +337,7 @@
     b.type = 'button';
     b.dataset.codice = codice;
     b.lang = codice;
+    b.dir = LINGUE[codice].dir || 'ltr';
     b.textContent = LINGUE[codice].nome;
     b.addEventListener('click', () => {
       applicaLingua(codice);
