@@ -1,2 +1,8 @@
 .vercel
 node_modules/
+# file generati dalle skill (ambienti Python, browser scaricati)
+.claude/skills/*/.venv/
+.claude/skills/*/.venv.*
+.claude/skills/*/ms-playwright/
+.claude/skills/seo/runtime-state.json
+__pycache__/
